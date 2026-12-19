@@ -18,7 +18,7 @@ One central site for the owner's projects, bots, automation, services, blog, doc
 ## Phase 1: APPROVED by owner on 2026-12-19, in progress
 Status notes for the next session:
 - Only our foundation files are tracked in git. The Laravel/Filament app that `install.sh` generates is NOT in the repo (untracked on the owner's LXC). First Phase 1 job: commit the full app to the repo, then build on it. To sync the LXC afterwards: `cd /var/www/sc-tech && git fetch origin && git reset --hard origin/main && ./scripts/update.sh` (`.env`, `vendor`, `node_modules` are ignored, so they stay).
-- The review sandbox cannot reach Packagist, so Laravel cannot be installed or tested there until `repo.packagist.org` is allowed in the owner's Claude settings (Settings > Capabilities > allowed domains). Without it, code is written blind and must be tested on the LXC.
+- The review sandbox cannot reach Packagist and the owner is on the Free plan, which has no allowed-domains option. So Laravel cannot be installed or tested in the sandbox. Workflow instead: the owner pastes the real scaffold files and package versions from the LXC, code is written against exactly those, pushed to GitHub, and the owner runs `git fetch origin && git reset --hard origin/main && ./scripts/update.sh && php artisan test` on the LXC and pastes any errors.
 
 ## Phase 1 plan (steps)
 1. Run `./install.sh` on the LXC; confirm site loads and `/admin` login works. Fix any installer issues first.
