@@ -15,6 +15,7 @@ Read this, then `docs/HANDOFF.md` (current status + next step). Do not ask the o
 5. Update `docs/HANDOFF.md` (status, what changed, exact next step) at the end of every working session, and commit it. This is how the next session continues without explanation.
 6. Never commit secrets (`.env`, keys). Money is stored as integers (paisa), never floats.
 7. Admin must be able to publish projects/bots/services/articles without a developer (Filament resources).
+8. Every public page must work on mobile (375px), tablet (768px) and desktop (1280px+). Build mobile-first with Tailwind and check all three sizes before each review gate. The design images are desktop only; derive the mobile layout from them (stack cards, collapse the menu).
 
 ## Conventions
 - Modular layout: `app/Modules/{Content,Store,Identity,Payment,...}`; modules talk through interfaces/events only.

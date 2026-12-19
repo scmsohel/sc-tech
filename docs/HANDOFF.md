@@ -15,7 +15,12 @@ _Update this file at the end of every session._
 ## What the project is
 One central site for the owner's projects, bots, automation, services, blog, docs, a future digital store, and finally a personal Central Payment Gateway whose API other sites (RedRose WiFi, Amar Hisab, client sites) can use. Full original requirement summary: `docs/ARCHITECTURE.md`.
 
-## Next step: Phase 1 (needs owner approval to start)
+## Phase 1: APPROVED by owner on 2026-12-19, in progress
+Status notes for the next session:
+- Only our foundation files are tracked in git. The Laravel/Filament app that `install.sh` generates is NOT in the repo (untracked on the owner's LXC). First Phase 1 job: commit the full app to the repo, then build on it. To sync the LXC afterwards: `cd /var/www/sc-tech && git fetch origin && git reset --hard origin/main && ./scripts/update.sh` (`.env`, `vendor`, `node_modules` are ignored, so they stay).
+- The review sandbox cannot reach Packagist, so Laravel cannot be installed or tested there until `repo.packagist.org` is allowed in the owner's Claude settings (Settings > Capabilities > allowed domains). Without it, code is written blind and must be tested on the LXC.
+
+## Phase 1 plan (steps)
 1. Run `./install.sh` on the LXC; confirm site loads and `/admin` login works. Fix any installer issues first.
 2. Install Spatie `laravel-permission`; roles: super-admin, editor, customer. Restrict Filament panel to staff.
 3. Audit log (who changed what) for admin actions.
