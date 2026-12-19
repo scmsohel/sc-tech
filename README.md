@@ -8,7 +8,7 @@ Central digital platform: project/bot/service showcase, blog, docs, digital stor
 
 ## Install on any fresh Debian 13 machine (LXC, VM or VPS)
 
-Minimum: 2 CPU cores, 2 GB RAM (add 1 GB swap), 20 GB disk.
+Minimum: 2 CPU cores, 2 GB RAM (add 1 GB swap). Disk: 8 GB is the bare minimum to install (the installer needs about 4-5 GB free and refuses to run with less than 4 GB), 20 GB is recommended for development/test, 40 GB or more for a live server (uploads, store files, backups).
 
 ```bash
 apt update && apt install -y git

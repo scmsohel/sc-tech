@@ -4,7 +4,8 @@ _Update this file at the end of every session._
 
 ## Status
 - **Done:** Phase 0 (planning) and repo foundation: installer, deploy templates, scripts, docs, approved design images.
-- **Not done:** no Laravel application code yet. `./install.sh` generates the base Laravel + Livewire + Filament app on first run.
+- **First install:** `install.sh` ran successfully on the owner's LXC (2026-12-19) after fixes: executable bit, `--no-install-recommends`, disk check. The site loads. Owner should still confirm `/admin` login works before Phase 1.
+- **Not done:** no custom application code yet, only the base Laravel + Livewire + Filament app that `./install.sh` generates.
 - **Last updated:** 2026-12-19
 
 ## Environment (owner's setup)
