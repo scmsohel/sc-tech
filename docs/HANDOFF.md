@@ -29,5 +29,10 @@ One central site for the owner's projects, bots, automation, services, blog, doc
 
 ## Known limits / notes
 - `install.sh` was written without being run in a live Debian 13 box. First run may need small fixes (Filament install flags, package names). Treat the first run as Phase 1 step 1.
+- 2026-12-19 review (static, not run): scripts were committed without the executable bit, so `./install.sh` gave "Permission denied". Fixed (mode 755 on `install.sh`, `scripts/*.sh`). Syntax and line endings are fine. Laravel/Filament install could not be tested in the review sandbox (Packagist blocked), so it still needs the first real run.
+- Fresh Debian needs `git` before cloning: `apt-get update && apt-get install -y git`. Clone to `/var/www/sc-tech`, not `/root` (nginx user `www-data` cannot read `/root`).
+- `install.sh` hides errors from `filament:install` and `make:filament-user` (`|| true`). If `/admin` is 404 or login fails, run those two commands by hand and read the error.
+- With `APP_ENV=production`, Filament returns 403 on `/admin` until the `User` model implements `FilamentUser::canAccessPanel()`. Do this in Phase 1 (staff-only access via roles). Until then use the default `APP_ENV=local`.
+- Do not run `php artisan` as root after install without fixing ownership afterwards (`chown -R www-data:www-data storage bootstrap/cache`), otherwise new log files owned by root cause 500 errors. `scripts/update.sh` already does this.
 - Homepage numbers (50+ projects, users, uptime, rating), blog titles, prices and the testimonial in the design images are mock data. Use real data or leave out.
 - 3D hero illustrations in the design images are generated art; the owner will supply real image files, otherwise use simple icon illustrations.
