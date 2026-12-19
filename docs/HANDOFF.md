@@ -5,7 +5,8 @@ _Update this file at the end of every session._
 ## Status
 - **Done:** Phase 0 (planning) and repo foundation: installer, deploy templates, scripts, docs, approved design images.
 - **First install:** `install.sh` ran successfully on the owner's LXC (2026-12-19) after fixes. Site loads, `/admin` login works. Installed versions: Laravel 13.48, Filament 5.12, Livewire 4.4, PHP 8.4, Node 20, Tailwind 4, Vite 8.
-- **Phase 1 code is written and pushed but NOT yet run anywhere** (sandbox has no Packagist). Waiting for the owner to run the steps below on the LXC and paste the result. Treat the first test run as the real review.
+- **Phase 1 DONE (2026-12-19).** Owner ran it on the LXC and confirmed everything works (login, roles, admin pages, tests, layout). The exact `php artisan test` count was not pasted.
+- **Next:** wait for the owner's approval of Phase 2. Do not start it before.
 - **Last updated:** 2026-12-19
 
 ## Environment (owner's setup)
@@ -15,7 +16,7 @@ _Update this file at the end of every session._
 ## What the project is
 One central site for the owner's projects, bots, automation, services, blog, docs, a future digital store, and finally a personal Central Payment Gateway whose API other sites (RedRose WiFi, Amar Hisab, client sites) can use. Full original requirement summary: `docs/ARCHITECTURE.md`.
 
-## Phase 1: APPROVED by owner on 2026-12-19, code written, needs first run
+## Phase 1: DONE, review gate passed by owner on 2026-12-19
 
 ### What was built (all in git)
 - **Roles:** Spatie `laravel-permission` (installed by `scripts/ensure-packages.sh`). Roles `super-admin`, `editor`, `customer` (constants on `App\Models\User`). `RolesSeeder` creates them and makes the oldest user super-admin if none exists (so the admin made by `install.sh` keeps access). `User::canAccessPanel()` lets only super-admin and editor into `/admin`. `Gate::before` in `SctechServiceProvider` gives super-admin everything.
@@ -43,7 +44,7 @@ php artisan test
 5. Create a customer user: login at `/admin` is refused (403).
 6. Audit log shows the logins, the user creation and the role changes.
 
-### Not verified (code written blind against docs, sandbox could not run Laravel)
+### Notes from the review (code was written blind, then verified by the owner on the LXC)
 - Filament 5 form/table API calls (`->components()`, `->recordActions()`, `->saved()`, `Heroicon` enum) were taken from the Filament 4.x docs served by Context7. If the LXC shows a "method does not exist" or "class not found" error in a Filament file, fix it against the installed `vendor/filament` source.
 - Tests that open `/admin` pages (RolesTest) are the most likely to need small tweaks.
 - Tailwind 4 class names (`bg-linear-to-r`, `size-9`, `bg-brand/10` with `@theme inline`) were not rendered. Check visually.
@@ -58,6 +59,9 @@ Wait for the owner's OK, then Phase 2 (content modules + Filament resources: pro
 4. Design system and dark/light toggle.
 5. Base layout (nav, footer) responsive.
 6. Tests. Review gate: owner logs in, roles work.
+
+## Owner account note
+- Install admin was `admin@sctech.local`; the owner changed it to their own email via tinker. Password is not stored anywhere in the repo. Weak test password in use: replace with a long one before any public launch.
 
 ## Open questions for the owner
 - Is "SC Tech" the final brand name and logo? (Assumed yes.)
