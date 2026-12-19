@@ -33,7 +33,7 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update -y
 apt-get install -y --no-install-recommends nginx mariadb-server redis-server git unzip curl ca-certificates openssl rsync \
   php8.4-fpm php8.4-cli php8.4-mysql php8.4-mbstring php8.4-xml php8.4-curl php8.4-zip \
-  php8.4-bcmath php8.4-intl php8.4-gd php8.4-redis composer nodejs npm
+  php8.4-bcmath php8.4-intl php8.4-gd php8.4-redis php8.4-sqlite3 composer nodejs npm
 apt-get clean
 systemctl enable --now mariadb redis-server nginx php8.4-fpm
 
@@ -72,6 +72,7 @@ if ! grep -q '"filament/filament"' composer.json; then
 fi
 if [ "$APP_ENV" = "production" ]; then composer install --no-dev --optimize-autoloader --no-interaction
 else composer install --no-interaction; fi
+bash scripts/ensure-packages.sh   # Spatie roles package + its migration (safe to repeat)
 
 say "6/9 Environment file"
 [ -f .env ] || cp -n .env.example .env 2>/dev/null || true
@@ -102,6 +103,7 @@ if [ ! -f app/Providers/Filament/AdminPanelProvider.php ]; then php artisan fila
 if ! php artisan tinker --execute='echo \App\Models\User::where("email","'"$ADMIN_EMAIL"'")->exists() ? "yes":"no";' 2>/dev/null | grep -q yes; then
   php artisan make:filament-user --name="$ADMIN_NAME" --email="$ADMIN_EMAIL" --password="$ADMIN_PASSWORD" || true
 fi
+php artisan db:seed --class=RolesSeeder --force   # roles + first admin becomes super-admin
 chown -R www-data:www-data storage bootstrap/cache
 chmod -R ug+rwX storage bootstrap/cache
 [ "$APP_ENV" = production ] && php artisan optimize || true

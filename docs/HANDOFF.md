@@ -4,8 +4,8 @@ _Update this file at the end of every session._
 
 ## Status
 - **Done:** Phase 0 (planning) and repo foundation: installer, deploy templates, scripts, docs, approved design images.
-- **First install:** `install.sh` ran successfully on the owner's LXC (2026-12-19) after fixes: executable bit, `--no-install-recommends`, disk check. The site loads. Owner should still confirm `/admin` login works before Phase 1.
-- **Not done:** no custom application code yet, only the base Laravel + Livewire + Filament app that `./install.sh` generates.
+- **First install:** `install.sh` ran successfully on the owner's LXC (2026-12-19) after fixes. Site loads, `/admin` login works. Installed versions: Laravel 13.48, Filament 5.12, Livewire 4.4, PHP 8.4, Node 20, Tailwind 4, Vite 8.
+- **Phase 1 code is written and pushed but NOT yet run anywhere** (sandbox has no Packagist). Waiting for the owner to run the steps below on the LXC and paste the result. Treat the first test run as the real review.
 - **Last updated:** 2026-12-19
 
 ## Environment (owner's setup)
@@ -15,18 +15,49 @@ _Update this file at the end of every session._
 ## What the project is
 One central site for the owner's projects, bots, automation, services, blog, docs, a future digital store, and finally a personal Central Payment Gateway whose API other sites (RedRose WiFi, Amar Hisab, client sites) can use. Full original requirement summary: `docs/ARCHITECTURE.md`.
 
-## Phase 1: APPROVED by owner on 2026-12-19, in progress
-Status notes for the next session:
-- Only our foundation files are tracked in git. The Laravel/Filament app that `install.sh` generates is NOT in the repo (untracked on the owner's LXC). First Phase 1 job: commit the full app to the repo, then build on it. To sync the LXC afterwards: `cd /var/www/sc-tech && git fetch origin && git reset --hard origin/main && ./scripts/update.sh` (`.env`, `vendor`, `node_modules` are ignored, so they stay).
-- The review sandbox cannot reach Packagist and the owner is on the Free plan, which has no allowed-domains option. So Laravel cannot be installed or tested in the sandbox. Workflow instead: the owner pastes the real scaffold files and package versions from the LXC, code is written against exactly those, pushed to GitHub, and the owner runs `git fetch origin && git reset --hard origin/main && ./scripts/update.sh && php artisan test` on the LXC and pastes any errors.
+## Phase 1: APPROVED by owner on 2026-12-19, code written, needs first run
 
-## Phase 1 plan (steps)
-1. Run `./install.sh` on the LXC; confirm site loads and `/admin` login works. Fix any installer issues first.
-2. Install Spatie `laravel-permission`; roles: super-admin, editor, customer. Restrict Filament panel to staff.
-3. Audit log (who changed what) for admin actions.
-4. Design system in Tailwind: tokens from `docs/DESIGN.md`, Plus Jakarta Sans, dark/light toggle (Alpine, saved in localStorage, respects system setting), shared Blade components (button, card, badge, section heading).
-5. Base layout (nav, footer) matching `docs/design-reference/home-english.png`.
-6. Tests for login/roles. **Review gate:** owner logs in, roles work.
+### What was built (all in git)
+- **Roles:** Spatie `laravel-permission` (installed by `scripts/ensure-packages.sh`). Roles `super-admin`, `editor`, `customer` (constants on `App\Models\User`). `RolesSeeder` creates them and makes the oldest user super-admin if none exists (so the admin made by `install.sh` keeps access). `User::canAccessPanel()` lets only super-admin and editor into `/admin`. `Gate::before` in `SctechServiceProvider` gives super-admin everything.
+- **Admin pages (Filament):** `System > Users` (create/edit users, pick roles, cannot change own roles or delete self) and `System > Audit log` (read-only). Both super-admin only, enforced by `UserPolicy` / `AuditLogPolicy` (Filament honours policies). Editors only see the dashboard until Phase 2 adds content resources.
+- **Audit log:** table `audit_logs`, model `AuditLog` (append-only: update/delete are blocked). Trait `App\Models\Concerns\Auditable` logs created/updated/deleted for any model that uses it (User uses it; add to new models in Phase 2). Passwords and tokens are never logged. Login, logout and failed login are logged by listeners in `SctechServiceProvider`. Role changes are logged from the Filament user pages.
+- **Design system:** tokens in `resources/css/app.css` (CSS variables + `@theme inline`; names `bg-page`, `bg-surface`, `text-ink`, `text-muted`, `bg-brand`, `text-primary`, `text-accent`, `border-line`, `shadow-soft`, `rounded-card`). Dark mode = `dark` class on `<html>`, saved in localStorage, follows device on first visit, no flash. Font Plus Jakarta Sans via fonts.bunny.net `<link>` (not the Vite fonts plugin, to keep tests simple; self-host later if wanted).
+- **Blade components** (`resources/views/components/`): `button`, `card`, `badge`, `section-heading`, `logo` (placeholder "S" square), `theme-toggle`, `site-header`, `site-footer`, layout `x-layouts.app`. Menu and footer links come from `config/sctech.php` (`#` = page not built yet). Mobile menu is an Alpine hamburger.
+- **Pages:** `/` is a temporary hero only (full homepage is Phase 3). `/design-system` previews colours/buttons/cards, registered only when `APP_ENV=local`.
+- **Tests (PHPUnit, 3 files):** `HomeTest`, `RolesTest`, `AuditLogTest`. They run on in-memory sqlite. `tests/bootstrap.php` forces this so tests can never touch the real MariaDB. Needs `php8.4-sqlite3` (added to `install.sh`; `update.sh` installs it if missing).
+
+### How the owner runs it (LXC, as root)
+```
+cd /var/www/sc-tech
+git fetch origin && git reset --hard origin/main
+./scripts/update.sh
+php artisan test
+```
+`reset --hard` is needed because the scaffold files we replaced (User.php, routes/web.php, ...) exist untracked on the LXC. `.env`, `vendor`, `node_modules` are not touched.
+
+### Review gate checklist for the owner
+1. `php artisan test` all green.
+2. Open `/` on phone and desktop, check dark/light button and the hamburger menu. Open `/design-system`.
+3. Log in at `/admin` as the install admin: menu shows System > Users and Audit log.
+4. Create an editor user (System > Users). Log in as editor in a private window: dashboard works, Users and Audit log are not visible and the URLs give 403.
+5. Create a customer user: login at `/admin` is refused (403).
+6. Audit log shows the logins, the user creation and the role changes.
+
+### Not verified (code written blind against docs, sandbox could not run Laravel)
+- Filament 5 form/table API calls (`->components()`, `->recordActions()`, `->saved()`, `Heroicon` enum) were taken from the Filament 4.x docs served by Context7. If the LXC shows a "method does not exist" or "class not found" error in a Filament file, fix it against the installed `vendor/filament` source.
+- Tests that open `/admin` pages (RolesTest) are the most likely to need small tweaks.
+- Tailwind 4 class names (`bg-linear-to-r`, `size-9`, `bg-brand/10` with `@theme inline`) were not rendered. Check visually.
+
+### Next after the review gate passes
+Wait for the owner's OK, then Phase 2 (content modules + Filament resources: projects, bots, services, blog, docs, media, SEO, homepage settings). Remember: new models use `Auditable`, new resources get a policy for editor access.
+
+## Phase 1 plan (original, for reference)
+1. Install + login works (done).
+2. Spatie roles: super-admin, editor, customer; panel restricted to staff.
+3. Audit log.
+4. Design system and dark/light toggle.
+5. Base layout (nav, footer) responsive.
+6. Tests. Review gate: owner logs in, roles work.
 
 ## Open questions for the owner
 - Is "SC Tech" the final brand name and logo? (Assumed yes.)
@@ -39,7 +70,7 @@ Status notes for the next session:
 - First real run (2026-12-19) failed at apt with "No space left on device". Fixed: `--no-install-recommends` (the default pulled in ~250 packages incl. mesa/llvm), `apt-get clean`, and a pre-check that `/` has at least 4000 MB free. Owner must confirm the LXC root disk really is 20 GB (`df -h /`).
 - Fresh Debian needs `git` before cloning: `apt-get update && apt-get install -y git`. Clone to `/var/www/sc-tech`, not `/root` (nginx user `www-data` cannot read `/root`).
 - `install.sh` hides errors from `filament:install` and `make:filament-user` (`|| true`). If `/admin` is 404 or login fails, run those two commands by hand and read the error.
-- With `APP_ENV=production`, Filament returns 403 on `/admin` until the `User` model implements `FilamentUser::canAccessPanel()`. Do this in Phase 1 (staff-only access via roles). Until then use the default `APP_ENV=local`.
+- `User::canAccessPanel()` is implemented (Phase 1), so `APP_ENV=production` works: staff only. Make sure the first admin has the super-admin role (the seeder does this).
 - Do not run `php artisan` as root after install without fixing ownership afterwards (`chown -R www-data:www-data storage bootstrap/cache`), otherwise new log files owned by root cause 500 errors. `scripts/update.sh` already does this.
 - Homepage numbers (50+ projects, users, uptime, rating), blog titles, prices and the testimonial in the design images are mock data. Use real data or leave out.
 - 3D hero illustrations in the design images are generated art; the owner will supply real image files, otherwise use simple icon illustrations.

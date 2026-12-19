@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/* Dark mode is controlled by a "dark" class on <html> (see the theme toggle). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * SC Tech design tokens. Source of truth: docs/DESIGN.md.
+ * Change colours here only; components use the names below (bg-page, text-ink, bg-brand ...).
+ */
+:root {
+    --sc-page: #f4f3ff;
+    --sc-surface: #ffffff;
+    --sc-ink: #161433;
+    --sc-muted: #4b5470;
+    --sc-brand: #6d3ff2;   /* buttons, filled areas (white text on top) */
+    --sc-primary: #6d3ff2; /* links and accents on the page background */
+    --sc-accent: #8a2be2;
+    --sc-success: #22a06b;
+    --sc-line: #e1ddfa;
+    --sc-shadow: 0 10px 30px -12px rgb(109 63 242 / 0.35);
+}
+
+.dark {
+    --sc-page: #0f0d24;
+    --sc-surface: #1a1740;
+    --sc-ink: #f2f0ff;
+    --sc-muted: #b9b6d6;
+    --sc-brand: #7c52f5;
+    --sc-primary: #8b6bff;
+    --sc-accent: #b07bff;
+    --sc-success: #22a06b;
+    --sc-line: #2c2863;
+    --sc-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+    --color-page: var(--sc-page);
+    --color-surface: var(--sc-surface);
+    --color-ink: var(--sc-ink);
+    --color-muted: var(--sc-muted);
+    --color-brand: var(--sc-brand);
+    --color-primary: var(--sc-primary);
+    --color-accent: var(--sc-accent);
+    --color-success: var(--sc-success);
+    --color-line: var(--sc-line);
+    --shadow-soft: var(--sc-shadow);
+}
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --radius-card: 1.25rem; /* 20px, from the design */
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
