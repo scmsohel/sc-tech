@@ -1,0 +1,13 @@
+[Unit]
+Description=SC Tech queue worker
+After=network.target redis-server.service mariadb.service
+
+[Service]
+User=www-data
+WorkingDirectory={{APP_DIR}}
+ExecStart=/usr/bin/php artisan queue:work --sleep=3 --tries=3 --max-time=3600
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

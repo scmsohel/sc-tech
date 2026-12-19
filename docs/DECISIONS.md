@@ -1,0 +1,12 @@
+# Decisions log
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12 | Payment Gateway built last | Owner wants the platform live first; payment is the riskiest part |
+| 2026-12 | Stack: Laravel + Livewire + Alpine + Tailwind + Filament + MariaDB (+ Redis) | Owner's choice. Filament gives admin/merchant CRUD fast; one codebase; server-rendered SEO |
+| 2026-12 | Replaces earlier idea of React + Inertia + shadcn + PostgreSQL | Simpler to run and maintain alone |
+| 2026-12 | Debian 13 LXC on Proxmox, Nginx + PHP 8.4, no Docker | Owner's server; Debian 13 ships PHP 8.4 natively |
+| 2026-12 | Site language English first | Owner's choice; keep strings translatable |
+| 2026-12 | Design = approved SC Tech mockups in `docs/design-reference/` | Owner supplied the exact reference |
+| 2026-12 | Production hosting must be VPS/cloud, not shared | Needs Redis, queue worker, cron |
+| Pending | Payment model A (merchants use own provider credentials) / B (licensed aggregator) / C (hold funds, needs license) | Decide before Phase 6. Recommendation: A first |
