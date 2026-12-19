@@ -25,12 +25,16 @@ die() { printf '\033[1;31mERROR: %s\033[0m\n' "$*" >&2; exit 1; }
 [ "${ID:-}" = "debian" ] || die "This script targets Debian 13. Found: ${PRETTY_NAME:-unknown}"
 [ "${VERSION_ID:-0}" -ge 13 ] || die "Debian 13 (trixie) or newer required (PHP 8.4 in default repos)."
 
+FREE_MB="$(df -Pm / | awk 'NR==2 {print $4}')"
+[ "$FREE_MB" -ge 4000 ] || die "Only ${FREE_MB} MB free on /. Need at least 4000 MB. Run 'df -h' and make the disk bigger (Proxmox: container > Resources > Root Disk > Resize)."
+
 say "1/9 Installing system packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -y
-apt-get install -y nginx mariadb-server redis-server git unzip curl ca-certificates openssl rsync \
+apt-get install -y --no-install-recommends nginx mariadb-server redis-server git unzip curl ca-certificates openssl rsync \
   php8.4-fpm php8.4-cli php8.4-mysql php8.4-mbstring php8.4-xml php8.4-curl php8.4-zip \
   php8.4-bcmath php8.4-intl php8.4-gd php8.4-redis composer nodejs npm
+apt-get clean
 systemctl enable --now mariadb redis-server nginx php8.4-fpm
 
 say "2/9 Swap (low-RAM safety for composer/npm builds)"
