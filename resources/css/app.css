@@ -116,3 +116,9 @@
 .prose-sc table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; }
 .prose-sc th, .prose-sc td { border: 1px solid var(--sc-line); padding: 0.5em 0.75em; text-align: left; }
 .prose-sc hr { border-color: var(--sc-line); }
+
+/* Soft edges for illustrations that come with a plain (white) background, so they blend into the page. */
+.img-fade {
+    -webkit-mask-image: radial-gradient(ellipse closest-side, #000 78%, transparent 100%);
+    mask-image: radial-gradient(ellipse closest-side, #000 78%, transparent 100%);
+}

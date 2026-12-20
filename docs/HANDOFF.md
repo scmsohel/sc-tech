@@ -10,6 +10,7 @@ _Update this file at the end of every session._
 - **Phase 3 (public website) DONE 2026-12-20.** Owner ran it after two fixes: all tests pass and the pages open. Visual check on phone/tablet not reported yet.
 - **Phase 4 (Digital Store) DONE 2026-12-20** (owner: store switched on and "working"; he then approved Phase 5). Exact re-run test count after the `auditExcluded` fix and the full purchase/download flow were not explicitly confirmed.
 - **Phase 5 (hardening + go-live prep) written 2026-12-20, NOT yet run.** See "Phase 5" section below.
+- **Homepage design pass 2026-12-21** (owner: built page did not match the reference). Done: hero badge/emoji, image edge fade, coloured stats + section strip, pastel project cards with round arrow, gift box on the "More Projects" card, payment gateway 3-column banner with default checklist, blog + digital store side by side, testimonial + CTA side by side, footer social chips. See "Homepage design pass" below.
 - **Next:** owner runs the Phase 5 checks. Do not start Phase 6 (Payment Core) until he writes "start Phase 6"; payment model A/B/C must be decided first (see DECISIONS).
 - **Last updated:** 2026-12-20
 
@@ -19,6 +20,17 @@ _Update this file at the end of every session._
 
 ## What the project is
 One central site for the owner's projects, bots, automation, services, blog, docs, a future digital store, and finally a personal Central Payment Gateway whose API other sites (RedRose WiFi, Amar Hisab, client sites) can use. Full original requirement summary: `docs/ARCHITECTURE.md`.
+
+## Homepage design pass (2026-12-21)
+Owner compared `docs/design-reference/home-english.png` with the built page. Changes (all blind, never seen rendered):
+- Hero: white-pill badge with rocket emojis, bigger heading, `Watch Intro` (play icon) shown only when set in Admin > Homepage > Hero; hero/gateway/gift images use `.img-fade` (radial mask in `app.css`) so their white backgrounds blend in.
+- Stats under the hero are REAL counts with coloured icons; the five-item section strip has coloured icons and dividers.
+- Project cards: pastel tint per card, image inside a rounded frame, green dot on the state pill, "View Details" with round arrow. "More Projects" card shows `store-gift-box.png`.
+- Payment gateway: 3 columns (text, shield image, checklist). If "Extra text" is empty it shows 5 default points (Secure & Reliable, Multiple Payment Methods, Developer Friendly API, Real-time Verification, Detailed Reports): they describe the FUTURE gateway; the block is off by default.
+- `latest_blog` renders the `store` block beside it (`x-store-feature`) when both are on; `testimonial` renders the `cta` block beside it when it has a quote. The skipped block is not drawn twice (`home.blade.php`).
+- Footer: social links as chips.
+- NOT done (needs owner input or new features): real logo (still the "S" square), header dropdown arrows and search icon (no submenus/search exist), star rating and avatar photo in the testimonial, "Stay Updated" newsletter form (needs a subscribers table + mail), Privacy Policy / Terms pages (need the owner's text), footer wave graphic, mockup numbers (50+ projects, 100K users, 99.9% uptime, 4.9/5): fake, replaced by real counts.
+- Known data issue: the RedRose WiFi project showed the letter placeholder because its cover image was empty in the owner's database (Filament's image upload drops a `/assets/...` path when the item is saved from the admin). Fix: upload the cover again in Admin.
 
 ## Phase 5: written, needs first run (review gate: `sctech:preflight` + a backup/restore test; real go-live happens on the VPS)
 

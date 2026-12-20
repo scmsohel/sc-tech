@@ -43,9 +43,9 @@
             @if (count($social))
                 <div>
                     <h3 class="text-sm font-extrabold">{{ __('Connect With Us') }}</h3>
-                    <ul class="mt-4 space-y-2 text-sm text-muted">
+                    <ul class="mt-4 flex flex-wrap gap-2 text-sm">
                         @foreach ($social as $item)
-                            <li><a href="{{ $item['href'] }}" rel="noopener" class="hover:text-primary">{{ $item['label'] }}</a></li>
+                            <li><a href="{{ $item['href'] }}" target="_blank" rel="noopener" class="inline-block rounded-full border border-line bg-surface px-4 py-1.5 font-semibold transition hover:border-brand hover:text-primary">{{ $item['label'] }}</a></li>
                         @endforeach
                     </ul>
                 </div>

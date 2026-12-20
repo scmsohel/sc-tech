@@ -53,6 +53,35 @@ class PublicPagesTest extends TestCase
             ->assertSee('Developer Friendly API');
     }
 
+    public function test_gateway_block_shows_default_checklist_when_extra_text_is_empty(): void
+    {
+        $this->seed(SiteDefaultsSeeder::class);
+        HomepageSection::where('key', 'gateway')->update(['is_enabled' => true]);
+
+        $this->get('/')->assertOk()->assertSee('Multiple Payment Methods')->assertSee('Detailed Reports');
+    }
+
+    public function test_testimonial_and_call_to_action_share_one_row_without_duplicates(): void
+    {
+        $this->seed(SiteDefaultsSeeder::class);
+        HomepageSection::where('key', 'testimonial')->update(['is_enabled' => true, 'body' => 'Great platform', 'subheading' => 'Rahim Hasan']);
+
+        $html = $this->get('/')->assertOk()->assertSee('Great platform')->assertSee('Rahim Hasan')->getContent();
+
+        $this->assertSame(1, substr_count($html, 'Ready to Start Your Next Project?'));
+    }
+
+    public function test_store_block_sits_beside_the_blog_and_is_not_repeated(): void
+    {
+        $this->seed(SiteDefaultsSeeder::class);
+        HomepageSection::where('key', 'store')->update(['is_enabled' => true]);
+        Article::create(['title' => 'First Post', 'body' => '<p>x</p>', 'status' => 'published']);
+
+        $html = $this->get('/')->assertOk()->assertSee('First Post')->getContent();
+
+        $this->assertSame(1, substr_count($html, 'View Store'));
+    }
+
     public function test_home_shows_latest_articles(): void
     {
         $this->seed(SiteDefaultsSeeder::class);

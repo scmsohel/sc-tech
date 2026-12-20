@@ -13,13 +13,15 @@
     <div class="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-brand/20 blur-3xl" aria-hidden="true"></div>
     <div class="pointer-events-none absolute -left-24 top-40 size-80 rounded-full bg-accent/15 blur-3xl" aria-hidden="true"></div>
 
-    <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-12 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-2 lg:px-8 lg:pb-16 lg:pt-20">
+    <div class="relative mx-auto grid max-w-7xl items-center gap-8 px-4 pb-8 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-2 lg:px-8 lg:pb-10 lg:pt-16">
         <div>
             @if ($eyebrow)
-                <x-badge>{{ __($eyebrow) }}</x-badge>
+                <span class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-bold shadow-soft">
+                    <span aria-hidden="true">🚀</span> {{ __($eyebrow) }} <span aria-hidden="true">🚀</span>
+                </span>
             @endif
 
-            <h1 class="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+            <h1 class="mt-6 text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
                 {{ $headingLines[0] }}
                 @if (! empty($headingLines[1]))
                     <br>
@@ -36,14 +38,14 @@
                     <x-button :href="$primaryUrl" size="lg">{{ $primaryText }} <x-ui-icon name="arrow-right" class="size-4" /></x-button>
                 @endif
                 @if ($showSecondary)
-                    <x-button :href="$secondaryUrl" size="lg" variant="secondary">{{ $secondaryText }}</x-button>
+                    <x-button :href="$secondaryUrl" size="lg" variant="secondary"><x-ui-icon name="play" class="size-4" /> {{ $secondaryText }}</x-button>
                 @endif
             </div>
         </div>
 
         @if ($image)
             <div class="mx-auto w-full max-w-xl lg:max-w-none">
-                <img src="{{ $image }}" alt="" class="float-slow h-auto w-full" fetchpriority="high">
+                <img src="{{ $image }}" alt="" class="float-slow img-fade h-auto w-full" fetchpriority="high">
             </div>
         @endif
     </div>

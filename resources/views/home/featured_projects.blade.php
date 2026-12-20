@@ -16,7 +16,10 @@
 
             <a href="{{ route('projects.index') }}" data-reveal style="--d: {{ $featured->count() * 80 }}ms"
                class="group flex flex-col justify-center rounded-card border border-dashed border-brand/50 bg-brand/5 p-6 transition hover:-translate-y-1 motion-reduce:transition-none">
-                <span class="grid size-12 place-items-center rounded-2xl bg-brand text-2xl font-bold text-white" aria-hidden="true">+</span>
+                <span class="flex items-end justify-between">
+                    <span class="grid size-12 place-items-center rounded-2xl bg-brand text-2xl font-bold text-white" aria-hidden="true">+</span>
+                    <img src="{{ url('/assets/img/store-gift-box.png') }}" alt="" loading="lazy" class="img-fade -mb-2 -mr-2 h-24 w-auto">
+                </span>
                 <h3 class="mt-4 text-lg font-extrabold">{{ __('More Projects') }}</h3>
                 <p class="mt-1 text-sm text-muted">{{ __('And many more exciting projects...') }}</p>
                 <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">{{ __('Explore') }} <x-ui-icon name="arrow-right" class="size-4 transition group-hover:translate-x-1" /></span>
