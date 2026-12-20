@@ -79,7 +79,7 @@ class PublicPagesTest extends TestCase
 
         $html = $this->get('/')->assertOk()->assertSee('First Post')->getContent();
 
-        $this->assertSame(1, substr_count($html, 'View Store'));
+        $this->assertSame(1, substr_count($html, 'data-store-feature'));
     }
 
     public function test_home_shows_latest_articles(): void
