@@ -19,7 +19,7 @@
             <p class="mt-1 flex-1 text-sm text-muted">{{ $item->tagline }}</p>
         @endif
         <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-            {{ __('View Details') }} <x-icon name="arrow-right" class="size-4 transition group-hover:translate-x-1 motion-reduce:transition-none" />
+            {{ __('View Details') }} <x-ui-icon name="arrow-right" class="size-4 transition group-hover:translate-x-1 motion-reduce:transition-none" />
         </span>
     </div>
 </a>

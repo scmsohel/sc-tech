@@ -14,10 +14,10 @@
         @else
             <x-card :hover="false" class="space-y-5">
                 @if ($email)
-                    <a href="mailto:{{ $email }}" class="flex items-center gap-3 font-semibold hover:text-primary"><span class="grid size-10 place-items-center rounded-xl bg-brand/10 text-primary"><x-icon name="mail" /></span> {{ $email }}</a>
+                    <a href="mailto:{{ $email }}" class="flex items-center gap-3 font-semibold hover:text-primary"><span class="grid size-10 place-items-center rounded-xl bg-brand/10 text-primary"><x-ui-icon name="mail" /></span> {{ $email }}</a>
                 @endif
                 @if ($phone)
-                    <a href="tel:{{ preg_replace('/[^\d+]/', '', $phone) }}" class="flex items-center gap-3 font-semibold hover:text-primary"><span class="grid size-10 place-items-center rounded-xl bg-brand/10 text-primary"><x-icon name="phone" /></span> {{ $phone }}</a>
+                    <a href="tel:{{ preg_replace('/[^\d+]/', '', $phone) }}" class="flex items-center gap-3 font-semibold hover:text-primary"><span class="grid size-10 place-items-center rounded-xl bg-brand/10 text-primary"><x-ui-icon name="phone" /></span> {{ $phone }}</a>
                 @endif
                 @if ($links->isNotEmpty())
                     <div class="flex flex-wrap gap-2 border-t border-line pt-5">

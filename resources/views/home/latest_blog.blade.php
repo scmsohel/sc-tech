@@ -5,7 +5,7 @@
     <section class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
         <x-section-heading :title="__($section?->heading ?: 'Latest Blog & Updates')">
             <x-slot:action>
-                <x-button :href="$url" variant="secondary" size="sm">{{ __($section?->button_text ?: 'View All Articles') }} <x-icon name="arrow-right" class="size-4" /></x-button>
+                <x-button :href="$url" variant="secondary" size="sm">{{ __($section?->button_text ?: 'View All Articles') }} <x-ui-icon name="arrow-right" class="size-4" /></x-button>
             </x-slot:action>
         </x-section-heading>
 

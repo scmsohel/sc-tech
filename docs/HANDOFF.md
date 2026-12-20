@@ -30,6 +30,9 @@ One central site for the owner's projects, bots, automation, services, blog, doc
 - **Nav/footer** now link to real routes; Privacy/Terms links removed until the owner supplies the text (`config/sctech.php` `footer.legal` is empty). New `Sitemap` footer link.
 - **Tests:** `tests/Feature/PublicPagesTest.php` (home, lists by type, detail, drafts 404, script stripping, blog, docs, sitemap/robots, static pages, 404).
 
+### First run result (owner, 2026-12-20)
+- 13 failed / 35 passed. Causes found and fixed: (1) `<x-icon>` clashed with the blade-ui-kit icon component that Filament installs (renamed to `<x-ui-icon>`); (2) route parameters reach controller methods by POSITION (URI params first, `->defaults()` after), so `show($slug, $type)` must keep that order. Awaiting re-run.
+
 ### Not verified (written blind, no Laravel in the sandbox)
 - Blade views were never compiled; `php -l` only checks PHP files. If a page shows an error, paste it.
 - Tailwind classes on the new pages not seen visually. Check 375px / 768px / 1280px+.

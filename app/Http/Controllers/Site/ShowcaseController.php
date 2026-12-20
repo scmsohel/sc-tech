@@ -44,7 +44,7 @@ class ShowcaseController
         ]);
     }
 
-    public function show(string $type, string $slug): View
+    public function show(string $slug, string $type): View
     {
         abort_unless(isset(self::TYPES[$type]), 404);
 

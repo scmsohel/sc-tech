@@ -12,7 +12,7 @@
                 <h2 class="mt-3 text-2xl font-extrabold">{{ $section->heading }}</h2>
                 @if ($section->subheading)<p class="mt-2 text-muted">{{ $section->subheading }}</p>@endif
                 @if ($section->button_text)
-                    <x-button :href="$url" class="mt-5" size="sm">{{ $section->button_text }} <x-icon name="arrow-right" class="size-4" /></x-button>
+                    <x-button :href="$url" class="mt-5" size="sm">{{ $section->button_text }} <x-ui-icon name="arrow-right" class="size-4" /></x-button>
                 @endif
             </div>
         </div>

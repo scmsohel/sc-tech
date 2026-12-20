@@ -25,7 +25,7 @@
     <nav aria-label="{{ __('Sections') }}" class="grid grid-cols-2 gap-3 rounded-card border border-line bg-surface p-3 shadow-soft sm:grid-cols-3 lg:grid-cols-5" data-reveal>
         @foreach ($strip as [$name, $hint, $route, $icon])
             <a href="{{ route($route) }}" class="flex items-center gap-3 rounded-2xl px-3 py-3 transition hover:bg-brand/10">
-                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-brand/10 text-primary"><x-icon :name="$icon" /></span>
+                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-brand/10 text-primary"><x-ui-icon :name="$icon" /></span>
                 <span class="min-w-0">
                     <span class="block truncate text-sm font-bold">{{ __($name) }}</span>
                     <span class="block truncate text-xs text-muted">{{ __($hint) }}</span>

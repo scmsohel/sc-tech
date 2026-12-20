@@ -9,7 +9,7 @@
                 @foreach ($tree as $i => $root)
                     <a href="{{ route('docs.show', $root->slug) }}" data-reveal style="--d: {{ ($i % 3) * 80 }}ms"
                        class="group rounded-card border border-line bg-surface p-6 shadow-soft transition hover:-translate-y-1 motion-reduce:transition-none">
-                        <span class="grid size-10 place-items-center rounded-xl bg-brand/10 text-primary"><x-icon name="doc" /></span>
+                        <span class="grid size-10 place-items-center rounded-xl bg-brand/10 text-primary"><x-ui-icon name="doc" /></span>
                         <h2 class="mt-4 text-lg font-extrabold">{{ $root->title }}</h2>
                         @if ($root->summary)<p class="mt-1 text-sm text-muted">{{ \Illuminate\Support\Str::limit($root->summary, 120) }}</p>@endif
                         @if ($root->children->isNotEmpty())<p class="mt-3 text-xs font-semibold text-primary">{{ $root->children->count() }} {{ __('pages inside') }}</p>@endif

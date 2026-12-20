@@ -33,7 +33,7 @@
 
             <div class="mt-8 flex flex-wrap gap-3">
                 @if ($primaryText)
-                    <x-button :href="$primaryUrl" size="lg">{{ $primaryText }} <x-icon name="arrow-right" class="size-4" /></x-button>
+                    <x-button :href="$primaryUrl" size="lg">{{ $primaryText }} <x-ui-icon name="arrow-right" class="size-4" /></x-button>
                 @endif
                 @if ($showSecondary)
                     <x-button :href="$secondaryUrl" size="lg" variant="secondary">{{ $secondaryText }}</x-button>

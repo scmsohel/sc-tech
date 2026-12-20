@@ -10,7 +10,7 @@
                 <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ $section->heading }}</h2>
                 @if ($section->subheading)<p class="mt-3 text-muted">{{ $section->subheading }}</p>@endif
                 @if ($section->button_text)
-                    <x-button :href="$url" class="mt-6">{{ $section->button_text }} <x-icon name="arrow-right" class="size-4" /></x-button>
+                    <x-button :href="$url" class="mt-6">{{ $section->button_text }} <x-ui-icon name="arrow-right" class="size-4" /></x-button>
                 @endif
             </div>
 
@@ -21,7 +21,7 @@
             @if ($points->isNotEmpty())
                 <ul class="space-y-3">
                     @foreach ($points as $point)
-                        <li class="flex items-center gap-3 font-semibold"><x-icon name="check" class="size-5 shrink-0 text-success" /> {{ $point }}</li>
+                        <li class="flex items-center gap-3 font-semibold"><x-ui-icon name="check" class="size-5 shrink-0 text-success" /> {{ $point }}</li>
                     @endforeach
                 </ul>
             @endif

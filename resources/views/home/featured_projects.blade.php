@@ -5,7 +5,7 @@
     <section class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
         <x-section-heading :title="__($section?->heading ?: 'Featured Projects')" :subtitle="__($section ? $section->subheading : 'Explore some of our popular projects and services')">
             <x-slot:action>
-                <x-button :href="$url" variant="secondary" size="sm">{{ __($section?->button_text ?: 'View All Projects') }} <x-icon name="arrow-right" class="size-4" /></x-button>
+                <x-button :href="$url" variant="secondary" size="sm">{{ __($section?->button_text ?: 'View All Projects') }} <x-ui-icon name="arrow-right" class="size-4" /></x-button>
             </x-slot:action>
         </x-section-heading>
 
@@ -19,7 +19,7 @@
                 <span class="grid size-12 place-items-center rounded-2xl bg-brand text-2xl font-bold text-white" aria-hidden="true">+</span>
                 <h3 class="mt-4 text-lg font-extrabold">{{ __('More Projects') }}</h3>
                 <p class="mt-1 text-sm text-muted">{{ __('And many more exciting projects...') }}</p>
-                <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">{{ __('Explore') }} <x-icon name="arrow-right" class="size-4 transition group-hover:translate-x-1" /></span>
+                <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">{{ __('Explore') }} <x-ui-icon name="arrow-right" class="size-4 transition group-hover:translate-x-1" /></span>
             </a>
         </div>
     </section>

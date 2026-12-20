@@ -8,7 +8,7 @@
     </div>
     <div class="flex flex-1 flex-col p-5">
         <p class="flex items-center gap-1.5 text-xs text-muted">
-            <x-icon name="calendar" class="size-3.5" />
+            <x-ui-icon name="calendar" class="size-3.5" />
             <time datetime="{{ $article->published_at?->toDateString() }}">{{ $article->published_at?->format('M j, Y') }}</time>
         </p>
         <h3 class="mt-2 text-lg font-extrabold leading-snug">{{ $article->title }}</h3>

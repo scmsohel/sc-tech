@@ -14,13 +14,13 @@
 <x-layouts.app :title="$article->seo_title ?: $article->title" :description="$article->seo_description ?: $article->summary" :image="$seoImage" type="article" :json-ld="$ld">
     <article class="mx-auto max-w-3xl px-4 pb-4 pt-10 sm:px-6 sm:pt-14">
         <nav aria-label="{{ __('Breadcrumb') }}" class="mb-4 text-sm text-muted">
-            <a href="{{ route('blog.index') }}" class="inline-flex items-center gap-1 hover:text-primary"><x-icon name="arrow-left" class="size-4" /> {{ __('Back to blog') }}</a>
+            <a href="{{ route('blog.index') }}" class="inline-flex items-center gap-1 hover:text-primary"><x-ui-icon name="arrow-left" class="size-4" /> {{ __('Back to blog') }}</a>
         </nav>
 
         @if ($article->category)<x-badge>{{ $article->category->name }}</x-badge>@endif
         <h1 class="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">{{ $article->title }}</h1>
         <p class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
-            <span class="inline-flex items-center gap-1.5"><x-icon name="calendar" class="size-4" /> <time datetime="{{ $article->published_at?->toDateString() }}">{{ $article->published_at?->format('M j, Y') }}</time></span>
+            <span class="inline-flex items-center gap-1.5"><x-ui-icon name="calendar" class="size-4" /> <time datetime="{{ $article->published_at?->toDateString() }}">{{ $article->published_at?->format('M j, Y') }}</time></span>
             <span>{{ $article->reading_minutes }} {{ __('min read') }}</span>
             @if ($article->author)<span>{{ __('By') }} {{ $article->author->name }}</span>@endif
         </p>

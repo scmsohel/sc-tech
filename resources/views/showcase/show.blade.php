@@ -40,7 +40,7 @@
             <aside class="space-y-5 lg:sticky lg:top-24 lg:self-start">
                 @if ($item->external_url && $item->state !== 'archived')
                     <x-button :href="$item->external_url" size="lg" class="w-full" target="_blank" rel="noopener">
-                        {{ $item->external_label ?: __('Visit') }} <x-icon name="external" class="size-4" />
+                        {{ $item->external_label ?: __('Visit') }} <x-ui-icon name="external" class="size-4" />
                     </x-button>
                 @endif
 
@@ -49,7 +49,7 @@
                         <h2 class="text-lg font-extrabold">{{ __('Features') }}</h2>
                         <ul class="mt-4 space-y-3">
                             @foreach ($item->features as $feature)
-                                <li class="flex items-start gap-3"><x-icon name="check" class="mt-0.5 size-5 shrink-0 text-success" /> <span>{{ $feature }}</span></li>
+                                <li class="flex items-start gap-3"><x-ui-icon name="check" class="mt-0.5 size-5 shrink-0 text-success" /> <span>{{ $feature }}</span></li>
                             @endforeach
                         </ul>
                     </x-card>
