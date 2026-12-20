@@ -54,7 +54,7 @@ class Order extends Model
     /** Customer data and the secret link token never go into the audit log. */
     public function auditExcluded(): array
     {
-        return array_merge(parent::auditExcluded(), ['token', 'customer_email', 'customer_phone', 'payment_sender']);
+        return ['password', 'remember_token', 'created_at', 'updated_at', 'token', 'customer_email', 'customer_phone', 'payment_sender'];
     }
 
     public static function newNumber(): string

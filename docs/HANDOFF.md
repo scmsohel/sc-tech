@@ -28,6 +28,9 @@ One central site for the owner's projects, bots, automation, services, blog, doc
 - **Other changes:** homepage `store` block shows the first featured product (title, price, Buy Now) when the store is open; sitemap includes products only when open; `scripts/php-limits.sh` sets PHP upload 64 MB (install.sh + update.sh); audit log never stores customer email/phone/token/licence key.
 - **Tests:** `tests/Feature/StoreTest.php` (closed store, listing, checkout in paisa, bad method, TrxID reuse blocked, download rules + limit, licences + expiry, free product, track order, admin access, sitemap).
 
+### First run result (owner, 2026-12-20)
+- 7 failed / 53 passed. Cause: `parent::auditExcluded()` in Order/License, but `auditExcluded()` comes from the `Auditable` trait, not a parent class. Fixed by listing the excluded fields directly. Awaiting re-run.
+
 ### Not verified (written blind)
 - Filament 5 resource code for Products/Orders/Licenses (FileUpload on private disk with `getUploadedFileNameForStorageUsing`, Repeater `relationship()` on the Order view page, header/row Actions with `$record`, Toggle setting field with three `value` fields, nav badge) and the `has-checked:` Tailwind classes were never run or seen.
 - Big uploads need the PHP limit applied: run `./scripts/update.sh` (it runs `php-limits.sh`).

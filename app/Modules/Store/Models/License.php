@@ -24,7 +24,7 @@ class License extends Model
 
     public function auditExcluded(): array
     {
-        return array_merge(parent::auditExcluded(), ['key', 'email']);
+        return ['password', 'remember_token', 'created_at', 'updated_at', 'key', 'email'];
     }
 
     /** e.g. ABCDE-FGHIJ-KLMNO-PQRST */
