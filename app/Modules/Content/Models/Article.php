@@ -50,6 +50,17 @@ class Article extends Model
         return $this->belongsToMany(ShowcaseItem::class);
     }
 
+    /** Short text for cards and search results: the summary, or the start of the article. */
+    protected function summary(): Attribute
+    {
+        return Attribute::get(fn () => filled($this->excerpt) ? $this->excerpt : \App\Modules\Content\Support\RichText::plain($this->body));
+    }
+
+    protected function readingMinutes(): Attribute
+    {
+        return Attribute::get(fn () => max(1, (int) ceil(str_word_count(strip_tags((string) $this->body)) / 200)));
+    }
+
     protected function coverUrl(): Attribute
     {
         return Attribute::get(fn () => MediaUrl::for($this->cover_image));

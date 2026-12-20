@@ -17,32 +17,30 @@ return [
 
     'nav' => [
         ['label' => 'Home', 'route' => 'home'],
-        ['label' => 'Projects', 'href' => '#'],
-        ['label' => 'Bots', 'href' => '#'],
-        ['label' => 'Services', 'href' => '#'],
-        ['label' => 'Store', 'href' => '#'],
-        ['label' => 'Blog', 'href' => '#'],
-        ['label' => 'Docs', 'href' => '#'],
-        ['label' => 'Contact', 'href' => '#'],
+        ['label' => 'Projects', 'route' => 'projects.index'],
+        ['label' => 'Bots', 'route' => 'bots.index'],
+        ['label' => 'Services', 'route' => 'services.index'],
+        ['label' => 'Store', 'route' => 'store'],
+        ['label' => 'Blog', 'route' => 'blog.index'],
+        ['label' => 'Docs', 'route' => 'docs.index'],
+        ['label' => 'Contact', 'route' => 'contact'],
     ],
 
     'footer' => [
         'quick' => [
             ['label' => 'Home', 'route' => 'home'],
-            ['label' => 'Projects', 'href' => '#'],
-            ['label' => 'Bots', 'href' => '#'],
-            ['label' => 'Services', 'href' => '#'],
+            ['label' => 'Projects', 'route' => 'projects.index'],
+            ['label' => 'Bots', 'route' => 'bots.index'],
+            ['label' => 'Services', 'route' => 'services.index'],
         ],
         'resources' => [
-            ['label' => 'Blog', 'href' => '#'],
-            ['label' => 'Documentation', 'href' => '#'],
-            ['label' => 'Store', 'href' => '#'],
-            ['label' => 'Contact', 'href' => '#'],
+            ['label' => 'Blog', 'route' => 'blog.index'],
+            ['label' => 'Documentation', 'route' => 'docs.index'],
+            ['label' => 'Store', 'route' => 'store'],
+            ['label' => 'Contact', 'route' => 'contact'],
         ],
-        'legal' => [
-            ['label' => 'Privacy Policy', 'href' => '#'],
-            ['label' => 'Terms of Service', 'href' => '#'],
-        ],
+        // Privacy Policy / Terms pages are not built yet (they need the owner's real text).
+        'legal' => [],
     ],
 
     // Real social links go here, e.g. ['label' => 'GitHub', 'href' => 'https://github.com/scmsohel'].

@@ -64,3 +64,55 @@
         scroll-behavior: smooth;
     }
 }
+
+/* Page-to-page fade in browsers that support it. */
+@view-transition {
+    navigation: auto;
+}
+
+/* Fade/slide in on scroll. Only active when JavaScript runs (html.js) and motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+    .js [data-reveal] {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+        transition-delay: var(--d, 0ms);
+    }
+
+    .js [data-reveal].is-visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    .float-slow {
+        animation: sc-float 6s ease-in-out infinite;
+    }
+
+    @keyframes sc-float {
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+}
+
+/* Styling for text written in the admin rich editor. */
+.prose-sc {
+    color: var(--sc-ink);
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+.prose-sc > * + * { margin-top: 1.1em; }
+.prose-sc h2 { font-size: 1.6rem; font-weight: 800; line-height: 1.25; margin-top: 2em; }
+.prose-sc h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; margin-top: 1.6em; }
+.prose-sc a { color: var(--sc-primary); text-decoration: underline; }
+.prose-sc ul { list-style: disc; padding-left: 1.4em; }
+.prose-sc ol { list-style: decimal; padding-left: 1.4em; }
+.prose-sc li + li { margin-top: 0.35em; }
+.prose-sc blockquote { border-left: 4px solid var(--sc-brand); padding-left: 1em; color: var(--sc-muted); font-style: italic; }
+.prose-sc img { max-width: 100%; height: auto; border-radius: 1rem; }
+.prose-sc code { background: color-mix(in srgb, var(--sc-brand) 12%, transparent); border-radius: 0.375rem; padding: 0.1em 0.35em; font-size: 0.9em; }
+.prose-sc pre { background: #0f0d24; color: #f2f0ff; border-radius: 1rem; padding: 1rem; overflow-x: auto; }
+.prose-sc pre code { background: none; padding: 0; }
+.prose-sc table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; }
+.prose-sc th, .prose-sc td { border: 1px solid var(--sc-line); padding: 0.5em 0.75em; text-align: left; }
+.prose-sc hr { border-color: var(--sc-line); }

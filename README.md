@@ -66,7 +66,7 @@ Log in at `/admin`. Left menu:
 | Site > Settings | Tagline, footer text, contact and social links (super-admin only). |
 
 Sample data: `install.sh` adds 3 sample projects the first time. On an older install run `php artisan db:seed --class=ContentSeeder` once (it does nothing if you already have items).
-The public pages that show this content (project pages, blog, docs) are built in Phase 3.
+This content is shown on the public site: `/projects`, `/bots`, `/services`, `/blog`, `/docs` (only published items; drafts and future-dated items stay hidden). Homepage blocks can be reordered or hidden in Site > Homepage. `/sitemap.xml` and `/robots.txt` are generated automatically (submit the sitemap in Google Search Console after launch).
 
 ## Users and roles
 

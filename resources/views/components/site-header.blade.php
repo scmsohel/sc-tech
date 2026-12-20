@@ -2,7 +2,7 @@
     $items = collect(config('sctech.nav'))->map(fn ($item) => [
         'label' => $item['label'],
         'href' => isset($item['route']) ? route($item['route']) : ($item['href'] ?? '#'),
-        'active' => isset($item['route']) && request()->routeIs($item['route']),
+        'active' => isset($item['route']) && request()->routeIs(\Illuminate\Support\Str::before($item['route'], '.'), \Illuminate\Support\Str::before($item['route'], '.').'.*'),
     ]);
 @endphp
 
@@ -29,7 +29,7 @@
 
         <div class="flex items-center gap-2">
             <x-theme-toggle />
-            <x-button href="#" size="sm" class="hidden sm:inline-flex">{{ __('Get Started') }}</x-button>
+            <x-button :href="route('contact')" size="sm" class="hidden sm:inline-flex">{{ __('Get Started') }}</x-button>
 
             {{-- Mobile menu button --}}
             <button
@@ -61,7 +61,7 @@
                     ])
                 >{{ __($item['label']) }}</a>
             @endforeach
-            <x-button href="#" class="mt-2 sm:hidden">{{ __('Get Started') }}</x-button>
+            <x-button :href="route('contact')" class="mt-2 sm:hidden">{{ __('Get Started') }}</x-button>
         </nav>
     </div>
 </header>

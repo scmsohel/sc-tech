@@ -49,6 +49,16 @@ class HomepageSection extends Model
         }
     }
 
+    /** Enabled blocks in the order set in the admin (empty if the table does not exist yet). */
+    public static function visible(): \Illuminate\Support\Collection
+    {
+        try {
+            return static::query()->where('is_enabled', true)->orderBy('sort_order')->get();
+        } catch (Throwable) {
+            return collect();
+        }
+    }
+
     protected function imageUrl(): Attribute
     {
         return Attribute::get(fn () => MediaUrl::for($this->image));

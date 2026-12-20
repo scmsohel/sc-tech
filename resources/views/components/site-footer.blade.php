@@ -55,6 +55,7 @@
         <div class="mt-10 flex flex-col gap-3 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
             <p>&copy; {{ now()->year }} SC Tech. {{ __('All rights reserved.') }}</p>
             <ul class="flex gap-4">
+                <li><a href="{{ route('sitemap') }}" class="hover:text-primary">{{ __('Sitemap') }}</a></li>
                 @foreach (config('sctech.footer.legal') as $item)
                     <li><a href="{{ $link($item) }}" class="hover:text-primary">{{ __($item['label']) }}</a></li>
                 @endforeach

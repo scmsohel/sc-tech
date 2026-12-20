@@ -87,7 +87,8 @@ class HomepageSectionResource extends Resource
                         ->rows(3)
                         ->columnSpanFull(),
                     Textarea::make('body')
-                        ->label('Extra text (for example a quote)')
+                        ->label('Extra text')
+                        ->helperText('Testimonial block: the quote (put the name in "Text under the heading"). Payment gateway block: one bullet point per line.')
                         ->rows(3)
                         ->columnSpanFull(),
                     TextInput::make('button_text')->label('Button text')->maxLength(60),

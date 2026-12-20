@@ -1,14 +1,34 @@
-@props(['title' => null])
+@props(['title' => null, 'description' => null, 'image' => null, 'type' => 'website', 'noindex' => false, 'jsonLd' => null])
+@php
+    $metaDescription = $description ?: __('Your all-in-one digital platform for Projects, Bots, Services, Digital Products and more.');
+    $metaImage = $image ?: url('/assets/img/sc-tech-hero-full.png');
+    $fullTitle = ($title ? $title.' | ' : '').config('app.name');
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ? $title.' | ' : '' }}{{ config('app.name') }}</title>
-    <meta name="description" content="{{ __('Your all-in-one digital platform for Projects, Bots, Services, Digital Products and more.') }}">
+    <title>{{ $fullTitle }}</title>
+    <meta name="description" content="{{ $metaDescription }}">
+    <link rel="canonical" href="{{ url()->current() }}">
+    @if ($noindex)
+        <meta name="robots" content="noindex">
+    @endif
+    <meta property="og:site_name" content="{{ config('app.name') }}">
+    <meta property="og:type" content="{{ $type }}">
+    <meta property="og:title" content="{{ $fullTitle }}">
+    <meta property="og:description" content="{{ $metaDescription }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ $metaImage }}">
+    <meta name="twitter:card" content="summary_large_image">
+    @if ($jsonLd)
+        <script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
+    @endif
 
     {{-- Set dark/light before the page paints, so there is no white flash. --}}
     <script>
+        document.documentElement.classList.add('js');
         try {
             var t = localStorage.getItem('sc-theme');
             if (t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {

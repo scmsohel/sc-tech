@@ -7,8 +7,9 @@ _Update this file at the end of every session._
 - **First install:** `install.sh` ran successfully on the owner's LXC (2026-12-19) after fixes. Site loads, `/admin` login works. Installed versions: Laravel 13.48, Filament 5.12, Livewire 4.4, PHP 8.4, Node 20, Tailwind 4, Vite 8.
 - **Phase 1 DONE (2026-12-19).** Owner ran it on the LXC and confirmed everything works (login, roles, admin pages, tests, layout). The exact `php artisan test` count was not pasted.
 - **Phase 2 (content modules + admin) written and pushed 2026-12-20, running on the owner's LXC.** Owner screenshots (2026-12-20) confirm: Homepage blocks list with toggles, Projects/Bots/Services list with draft + Publish action, footer GitHub link from Settings. Still unconfirmed: `php artisan test` counts, blog publish, media upload, editor role view.
-- **Next:** wait for the owner's explicit "start Phase 3". Phase 2 admin content (projects, bots, services, blog, docs) is NOT shown on the public site until Phase 3 (only hero + footer are wired). This is expected, not a bug.
-- **Last updated:** 2026-12-19
+- **Phase 3 (public website) written 2026-12-20, NOT yet run.** Owner approved it on 2026-12-20. Needs first run + review on the LXC (see "Phase 3" section below).
+- **Next:** owner runs the Phase 3 review checklist. Do not start Phase 4 until he writes "start Phase 4".
+- **Last updated:** 2026-12-20
 
 ## Environment (owner's setup)
 - Proxmox **LXC**, Debian 13, 2 cores, 2 GB RAM, 20 GB disk, Nginx, PHP 8.4, MariaDB, Redis. Repo: https://github.com/scmsohel/sc-tech
@@ -16,6 +17,35 @@ _Update this file at the end of every session._
 
 ## What the project is
 One central site for the owner's projects, bots, automation, services, blog, docs, a future digital store, and finally a personal Central Payment Gateway whose API other sites (RedRose WiFi, Amar Hisab, client sites) can use. Full original requirement summary: `docs/ARCHITECTURE.md`.
+
+## Phase 3: written, needs first run (review gate: owner sees his admin content on the site, on phone and desktop)
+
+### What was built
+- **Routes** (`routes/web.php`): `/`, `/projects` `/bots` `/services` (+ `/{slug}`; one `ShowcaseController`, three prefixes), `/blog` `/blog/{slug}`, `/docs` `/docs/{slug}`, `/store` (coming-soon page until Phase 4), `/contact` (email/phone/social from Admin > Settings, no form yet), `/sitemap.xml`, `/robots.txt` (both dynamic, via `SeoController`). Controllers in `app/Http/Controllers/Site` (plain classes, no base `Controller` because the repo does not track the scaffold one).
+- **Homepage** (`home.blade.php` + `resources/views/home/*.blade.php`): one partial per Admin > Homepage block key (hero, featured_projects, gateway, latest_blog, store, testimonial, cta). Order and on/off switch come from the admin; with no blocks in the DB a built-in layout is used. Stats row shows REAL counts (hidden when 0). Category strip links to the sections. Featured = published items, featured first (max 3) + a "More Projects" card. Blog block hidden when there are no articles. Gateway checklist = lines of the block's "Extra text". Testimonial = body (quote) + subheading (name); hidden if body empty. Hero "Watch Intro" button hidden unless both text and link are set; a `#` button link falls back to `/projects` (or `/blog`, `/contact`).
+- **Lists** have category filter chips and pagination (12 per page; blog 9). **Detail pages**: cover, badges, rich text, features, gallery, tags, related articles/items; blog has reading time, author, tags, related projects, more articles; docs have a 2-level side menu (folded on phones).
+- **Safety:** admin rich text is output through `App\Modules\Content\Support\RichText::html()` (Filament `RichContentRenderer`, sanitises; falls back to escaped text). Only `published()` content is ever shown (drafts and future-dated are 404).
+- **SEO:** per-page title/description/canonical/Open Graph/Twitter in `components/layouts/app.blade.php`; admin SEO fields used when filled; JSON-LD `WebSite` (home) and `BlogPosting` (articles); sitemap; robots (Disallow /admin); custom 404.
+- **Motion:** fade/slide on scroll (`data-reveal`, IntersectionObserver in `resources/js/app.js`), hero image float, card hover lift, CSS view transitions. All off when the visitor prefers reduced motion. GSAP not used (not needed yet).
+- **Nav/footer** now link to real routes; Privacy/Terms links removed until the owner supplies the text (`config/sctech.php` `footer.legal` is empty). New `Sitemap` footer link.
+- **Tests:** `tests/Feature/PublicPagesTest.php` (home, lists by type, detail, drafts 404, script stripping, blog, docs, sitemap/robots, static pages, 404).
+
+### Not verified (written blind, no Laravel in the sandbox)
+- Blade views were never compiled; `php -l` only checks PHP files. If a page shows an error, paste it.
+- Tailwind classes on the new pages not seen visually. Check 375px / 768px / 1280px+.
+- `RichContentRenderer::make($html)->toHtml()` with HTML-string content (from Filament 5 docs).
+- Existing installs: `SiteDefaultsSeeder` never overwrites, so old blocks keep `#` links; views handle that. To show the hero image the block must have an image (seeded value is used by default).
+
+### How the owner runs it (LXC, as root)
+`git fetch origin && git reset --hard origin/main && ./scripts/update.sh && php artisan test`, then `chown -R www-data:www-data storage bootstrap/cache` and hard-refresh.
+
+### Review checklist
+1. `/` shows hero, stats, category strip, Featured Projects with the 3 sample items, CTA. Switch a block off in Admin > Homepage and it disappears; reorder and the order changes.
+2. `/projects`, `/bots`, `/services`: lists; click a card to open the detail page. A draft item must give 404.
+3. Publish a blog post in the admin: it appears in `/blog`, on its own page, and in "Latest Blog" on `/`.
+4. Add a Docs page (and a child page): `/docs` and the side menu work.
+5. Dark/light toggle works on every page; menu works on phone; nothing overflows sideways at 375px.
+6. `/sitemap.xml` and `/robots.txt` open. Submit the sitemap in Google Search Console after launch.
 
 ## Phase 2: written, needs first run (review gate: owner publishes content from the admin)
 
