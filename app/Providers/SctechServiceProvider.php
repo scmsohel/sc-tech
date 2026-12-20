@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Http\Middleware\SecurityHeaders;
 use App\Models\AuditLog;
 use App\Models\User;
 use App\Modules\Settings\Models\Setting;
@@ -13,6 +14,8 @@ use App\Policies\LicensePolicy;
 use App\Policies\OrderPolicy;
 use App\Policies\SettingPolicy;
 use Illuminate\Auth\Events\Failed;
+use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Support\Facades\Event;
@@ -44,6 +47,20 @@ class SctechServiceProvider extends ServiceProvider
         // If APP_URL is https, every generated link (login form, Livewire, assets) must be https too.
         if (str_starts_with((string) config('app.url'), 'https://')) {
             URL::forceScheme('https');
+            config(['session.secure' => true]); // cookies only over https
+        }
+
+        // Safe browser headers on every response (also covers /admin).
+        if (! $this->app->runningInConsole() || $this->app->runningUnitTests()) {
+            $this->app->make(Kernel::class)->pushMiddleware(SecurityHeaders::class);
+        }
+
+        // Error monitoring: only active when the sentry/sentry-laravel package is installed and a DSN is set.
+        if (class_exists(\Sentry\Laravel\Integration::class) && filled(config('sentry.dsn'))) {
+            $handler = $this->app->make(ExceptionHandler::class);
+            if (method_exists($handler, 'reportable')) {
+                $handler->reportable(fn (\Throwable $e) => \Sentry\Laravel\Integration::captureUnhandledException($e));
+            }
         }
 
         // super-admin can do everything.

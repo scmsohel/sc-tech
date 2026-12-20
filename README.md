@@ -82,6 +82,15 @@ To open it:
 
 Downloads are streamed by the app only for paid orders, limited per file (default 5). Buyers who lose the link can use `/orders/track` (order number + email). `scripts/php-limits.sh` (run by install.sh/update.sh) raises the PHP upload limit to 64 MB.
 
+## Going live, backups, security (Phase 5)
+Full checklist: **`docs/GO_LIVE.md`**. Short version:
+- `php artisan sctech:preflight` checks the live settings (debug off, https, backup recent, admin user, store numbers ...).
+- Backups run daily at 03:00 (`scripts/backup.sh`, kept 14 days). Set `BACKUP_RCLONE_REMOTE` or `BACKUP_RSYNC_TARGET` in `/etc/sc-tech-backup.conf` to copy them off the server. Restore with `scripts/restore.sh`.
+- HTTPS on a VPS: `scripts/enable-https.sh domain email`. Firewall + fail2ban on a new VPS: `scripts/harden-vps.sh` (opt-in).
+- Two-factor sign-in (authenticator app): Admin > your name > Profile. Make it compulsory with `ADMIN_2FA_REQUIRED=true` in `.env`.
+- `/health` for uptime monitors. Optional error monitoring: `SENTRY_LARAVEL_DSN=` in `.env`.
+- The site sends security headers (nosniff, frame, referrer, HSTS on https); private pages (admin, orders, checkout) are never cached or indexed.
+
 ## Users and roles
 
 | Role | Can do |

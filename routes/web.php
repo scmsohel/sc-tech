@@ -37,6 +37,19 @@ Route::post('/orders/{token}/payment', [OrderController::class, 'submitPayment']
 Route::get('/orders/{token}/download/{index}', [OrderController::class, 'download'])->middleware('throttle:30,1')->whereNumber('index')->name('orders.download');
 Route::view('/contact', 'site.contact')->name('contact');
 
+// For uptime monitors: 200 when the database and cache answer, 503 otherwise. No details are shown.
+Route::get('/health', function () {
+    try {
+        \Illuminate\Support\Facades\DB::select('select 1');
+        \Illuminate\Support\Facades\Cache::put('sctech.health', 1, 10);
+        $ok = \Illuminate\Support\Facades\Cache::get('sctech.health') === 1;
+    } catch (\Throwable) {
+        $ok = false;
+    }
+
+    return response()->json(['status' => $ok ? 'ok' : 'error'], $ok ? 200 : 503);
+})->name('health');
+
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 

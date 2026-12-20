@@ -52,6 +52,6 @@ trait Auditable
      */
     public function auditExcluded(): array
     {
-        return ['password', 'remember_token', 'created_at', 'updated_at'];
+        return ['password', 'remember_token', 'created_at', 'updated_at', 'app_authentication_secret', 'app_authentication_recovery_codes'];
     }
 }

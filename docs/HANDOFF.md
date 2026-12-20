@@ -8,8 +8,9 @@ _Update this file at the end of every session._
 - **Phase 1 DONE (2026-12-19).** Owner ran it on the LXC and confirmed everything works (login, roles, admin pages, tests, layout). The exact `php artisan test` count was not pasted.
 - **Phase 2 (content modules + admin) written and pushed 2026-12-20, running on the owner's LXC.** Owner screenshots (2026-12-20) confirm: Homepage blocks list with toggles, Projects/Bots/Services list with draft + Publish action, footer GitHub link from Settings. Still unconfirmed: `php artisan test` counts, blog publish, media upload, editor role view.
 - **Phase 3 (public website) DONE 2026-12-20.** Owner ran it after two fixes: all tests pass and the pages open. Visual check on phone/tablet not reported yet.
-- **Phase 4 (Digital Store) written 2026-12-20, NOT yet run.** Owner approved it on 2026-12-20. Needs first run + flow test (see "Phase 4" section below).
-- **Next:** owner runs the Phase 4 flow test. Do not start Phase 5 until he writes "start Phase 5".
+- **Phase 4 (Digital Store) DONE 2026-12-20** (owner: store switched on and "working"; he then approved Phase 5). Exact re-run test count after the `auditExcluded` fix and the full purchase/download flow were not explicitly confirmed.
+- **Phase 5 (hardening + go-live prep) written 2026-12-20, NOT yet run.** See "Phase 5" section below.
+- **Next:** owner runs the Phase 5 checks. Do not start Phase 6 (Payment Core) until he writes "start Phase 6"; payment model A/B/C must be decided first (see DECISIONS).
 - **Last updated:** 2026-12-20
 
 ## Environment (owner's setup)
@@ -19,7 +20,31 @@ _Update this file at the end of every session._
 ## What the project is
 One central site for the owner's projects, bots, automation, services, blog, docs, a future digital store, and finally a personal Central Payment Gateway whose API other sites (RedRose WiFi, Amar Hisab, client sites) can use. Full original requirement summary: `docs/ARCHITECTURE.md`.
 
-## Phase 4: written, needs first run (review gate: owner does one full test purchase)
+## Phase 5: written, needs first run (review gate: `sctech:preflight` + a backup/restore test; real go-live happens on the VPS)
+
+### What was built
+- **Security:** `SecurityHeaders` middleware (nosniff, frame, referrer, permissions policy, HSTS over https; admin/orders/checkout pages `no-store` + `noindex`), registered globally from `SctechServiceProvider`. Session cookie forced secure when `APP_URL` is https. No CSP yet (documented).
+- **2FA:** Filament app authentication (authenticator + recovery codes) on the admin panel with `->profile()`; optional, enforce with `ADMIN_2FA_REQUIRED=true`. Migration `2026_12_22_100000_add_two_factor_columns_to_users.php`; User implements `HasAppAuthentication` + `HasAppAuthenticationRecovery`; secrets are excluded from the audit log.
+- **Backups:** `scripts/backup.sh` rewritten (password via temp file, gzip integrity test, 700/600 permissions, `BACKUP_KEEP_DAYS`, optional off-site `BACKUP_RCLONE_REMOTE` / `BACKUP_RSYNC_TARGET`, `last-backup` marker). New `scripts/restore.sh` (asks to type YES). Daily 03:00 cron added by install.sh and update.sh (`/etc/cron.d/sc-tech-backup`).
+- **Monitoring:** `/health` JSON endpoint (200/503, no details). Optional Sentry: `ensure-packages.sh` installs `sentry/sentry-laravel` only when `SENTRY_LARAVEL_DSN` is set; reporting is hooked in `SctechServiceProvider` (bootstrap/app.php is not tracked). Daily log files (`LOG_STACK=daily`, 14 days).
+- **Server:** nginx template: `server_tokens off`, gzip, long cache for `/build/`, only `index.php` executes PHP, extra headers. `scripts/apply-nginx.sh` (run by update.sh) re-applies it safely (skips if certbot HTTPS config, restores on failed test). `scripts/enable-https.sh` (certbot), `scripts/harden-vps.sh` (ufw + fail2ban + unattended-upgrades, opt-in, VPS only). update.sh runs `php artisan optimize` + `filament:optimize` when `APP_ENV=production`.
+- **`php artisan sctech:preflight`:** PASS/WARN/FAIL list (production env, debug off, https URL, key, DB, writable storage, secure cookie, cache driver, recent backup, Sentry, mail, super-admin exists, default admin@sctech.local gone, contact email, store payment number).
+- **Docs:** `docs/GO_LIVE.md` (full checklist), README section.
+- **Tests:** `tests/Feature/HardeningTest.php` (headers, HSTS only on https, private pages no-store, /health, preflight exit code, 2FA secret encrypted and not in the audit log, admin login + profile pages open).
+
+### Not verified (written blind)
+- Filament 5 MFA setup (`multiFactorAuthentication([...], isRequired:)`, `->profile()`, User traits/interfaces) and the `/admin/profile` page. If `/admin/login` or admin pages break after update, this is the first suspect: revert the `->profile()` / `->multiFactorAuthentication(...)` lines in `AdminPanelProvider`.
+- `pushMiddleware` from a service provider (the usual pattern, but never run here), Sentry hook, all new shell scripts (`bash -n` only), `enable-https.sh` / `harden-vps.sh` / `apply-nginx.sh` on a real server, `restore.sh`, rclone/rsync off-site copy.
+- **Go-live itself is not done**: it needs the VPS, the domain, real content and the owner's decisions (see GO_LIVE.md).
+
+### How the owner checks it (LXC, as root)
+1. `git fetch origin && git reset --hard origin/main && ./scripts/update.sh && php artisan test` (update.sh now also applies the nginx file and adds the backup cron).
+2. `/admin` still logs in. Open your name > Profile: set up two-factor with an authenticator app, save the recovery codes, sign out and in again.
+3. `curl -I http://localhost/ | head -20` (or browser dev tools) shows `X-Content-Type-Options` etc.; `/health` shows `{"status":"ok"}`.
+4. `sudo scripts/backup.sh`, then `ls -l /var/backups/sc-tech`. Optional: restore test on a spare machine.
+5. `php artisan sctech:preflight` (on the LXC it will rightly show FAILs for non-production settings).
+
+## Phase 4 (done): reference (review gate: owner does one full test purchase)
 
 ### What was built
 - **Store module** `app/Modules/Store`: models Product, Order, OrderItem, License, Download; `Support/Money` (paisa <-> taka, `৳` format), `Support/Store::enabled()`; `Contracts/PaymentProvider` + `Services/ManualPaymentProvider` (bKash/Nagad/Rocket, a method is offered only if its number is set; bound in `SctechServiceProvider::register`). Migration `2026_12_21_100000_create_store_tables.php`.
@@ -29,7 +54,7 @@ One central site for the owner's projects, bots, automation, services, blog, doc
 - **Tests:** `tests/Feature/StoreTest.php` (closed store, listing, checkout in paisa, bad method, TrxID reuse blocked, download rules + limit, licences + expiry, free product, track order, admin access, sitemap).
 
 ### First run result (owner, 2026-12-20)
-- 7 failed / 53 passed. Cause: `parent::auditExcluded()` in Order/License, but `auditExcluded()` comes from the `Auditable` trait, not a parent class. Fixed by listing the excluded fields directly. Awaiting re-run.
+- 7 failed / 53 passed. Cause: `parent::auditExcluded()` in Order/License, but `auditExcluded()` comes from the `Auditable` trait, not a parent class. Fixed by listing the excluded fields directly. Fixed; owner reported the store working afterwards.
 
 ### Not verified (written blind)
 - Filament 5 resource code for Products/Orders/Licenses (FileUpload on private disk with `getUploadedFileNameForStorageUsing`, Repeater `relationship()` on the Order view page, header/row Actions with `$record`, Toggle setting field with three `value` fields, nav badge) and the `has-checked:` Tailwind classes were never run or seen.

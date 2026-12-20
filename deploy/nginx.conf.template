@@ -5,15 +5,43 @@ server {
     root {{APP_DIR}}/public;
     index index.php;
     client_max_body_size 64M;
+    server_tokens off;
 
-    add_header X-Frame-Options "SAMEORIGIN";
-    add_header X-Content-Type-Options "nosniff";
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    gzip on;
+    gzip_comp_level 5;
+    gzip_min_length 1024;
+    gzip_types text/css application/javascript application/json image/svg+xml text/xml application/xml;
 
     location / { try_files $uri $uri/ /index.php?$query_string; }
-    location ~ \.php$ {
+
+    # Built CSS/JS has a hash in its name, so it can be cached for a year.
+    location ^~ /build/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        access_log off;
+        try_files $uri =404;
+    }
+
+    # Images and uploads.
+    location ~* \.(?:png|jpe?g|gif|webp|svg|ico|woff2?)$ {
+        expires 7d;
+        add_header Cache-Control "public";
+        access_log off;
+        try_files $uri =404;
+    }
+
+    # Only index.php may run PHP. Any other .php file (for example one uploaded by mistake) is never executed.
+    location ~ ^/index\.php(/|$) {
         fastcgi_pass unix:/run/php/php8.4-fpm.sock;
         fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
         include fastcgi_params;
+        fastcgi_hide_header X-Powered-By;
     }
+    location ~ \.php$ { return 404; }
+
     location ~ /\.(?!well-known).* { deny all; }
 }

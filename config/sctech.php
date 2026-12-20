@@ -15,6 +15,13 @@ return [
 
     'tagline' => 'Innovate · Automate · Grow',
 
+    // Set ADMIN_2FA_REQUIRED=true in .env once every staff member has set up two-factor sign-in.
+    'admin_2fa_required' => env('ADMIN_2FA_REQUIRED', false),
+
+    // Where scripts/backup.sh writes (used by `php artisan sctech:preflight`) and the optional Sentry DSN.
+    'backup_dir' => env('BACKUP_DIR', '/var/backups/sc-tech'),
+    'sentry_dsn' => env('SENTRY_LARAVEL_DSN'),
+
     'nav' => [
         ['label' => 'Home', 'route' => 'home'],
         ['label' => 'Projects', 'route' => 'projects.index'],

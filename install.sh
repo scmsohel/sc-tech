@@ -93,6 +93,8 @@ setenv CACHE_STORE redis
 setenv QUEUE_CONNECTION redis
 setenv REDIS_CLIENT phpredis
 setenv REDIS_HOST 127.0.0.1
+setenv LOG_STACK daily          # one log file per day instead of one endless file
+setenv LOG_DAILY_DAYS 14
 grep -qE '^APP_KEY=base64' .env || php artisan key:generate --force
 
 say "7/9 Frontend build, migrations, admin user"
@@ -122,10 +124,14 @@ sed -e "s|{{APP_DIR}}|$APP_DIR|g" deploy/sc-tech-queue.service.template > /etc/s
 systemctl daemon-reload && systemctl enable --now sc-tech-queue
 echo "* * * * * www-data cd $APP_DIR && php artisan schedule:run >> /dev/null 2>&1" > /etc/cron.d/sc-tech-scheduler
 
+# Daily backup at 03:00 (copy it off the server too: see docs/GO_LIVE.md)
+echo "0 3 * * * root bash $APP_DIR/scripts/backup.sh >> /var/log/sc-tech-backup.log 2>&1" > /etc/cron.d/sc-tech-backup
+
 say "DONE"
 IP="$(hostname -I | awk '{print $1}')"
 echo "Site:   http://${IP}/"
 echo "Admin:  http://${IP}/admin"
 echo "Login:  $ADMIN_EMAIL"
 [ "$GEN_ADMIN_PASS" -eq 1 ] && echo "Password (shown once, save it): $ADMIN_PASSWORD"
+echo "Check:  php artisan sctech:preflight   (before going live: docs/GO_LIVE.md)"
 echo "Next:   read docs/HANDOFF.md"

@@ -13,3 +13,8 @@ fi
 if [ ! -f config/permission.php ]; then
   php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvider" --no-interaction
 fi
+
+# Error monitoring (Sentry) is installed only when a DSN is set in .env (SENTRY_LARAVEL_DSN=...).
+if [ -f .env ] && grep -qE '^SENTRY_LARAVEL_DSN=.+' .env && ! grep -q '"sentry/sentry-laravel"' composer.json; then
+  composer require sentry/sentry-laravel --no-interaction
+fi
