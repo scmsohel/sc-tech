@@ -7,8 +7,8 @@ _Update this file at the end of every session._
 - **First install:** `install.sh` ran successfully on the owner's LXC (2026-12-19) after fixes. Site loads, `/admin` login works. Installed versions: Laravel 13.48, Filament 5.12, Livewire 4.4, PHP 8.4, Node 20, Tailwind 4, Vite 8.
 - **Phase 1 DONE (2026-12-19).** Owner ran it on the LXC and confirmed everything works (login, roles, admin pages, tests, layout). The exact `php artisan test` count was not pasted.
 - **Phase 2 (content modules + admin) written and pushed 2026-12-20, running on the owner's LXC.** Owner screenshots (2026-12-20) confirm: Homepage blocks list with toggles, Projects/Bots/Services list with draft + Publish action, footer GitHub link from Settings. Still unconfirmed: `php artisan test` counts, blog publish, media upload, editor role view.
-- **Phase 3 (public website) written 2026-12-20, NOT yet run.** Owner approved it on 2026-12-20. Needs first run + review on the LXC (see "Phase 3" section below).
-- **Next:** owner runs the Phase 3 review checklist. Do not start Phase 4 until he writes "start Phase 4".
+- **Phase 3 (public website) DONE 2026-12-20.** Owner ran it after two fixes: all tests pass and the pages open. Visual check on phone/tablet not reported yet.
+- **Next:** wait for the owner's "start Phase 4" (Digital Store, starts disabled, manual payment). Do not start it before.
 - **Last updated:** 2026-12-20
 
 ## Environment (owner's setup)
@@ -31,7 +31,7 @@ One central site for the owner's projects, bots, automation, services, blog, doc
 - **Tests:** `tests/Feature/PublicPagesTest.php` (home, lists by type, detail, drafts 404, script stripping, blog, docs, sitemap/robots, static pages, 404).
 
 ### First run result (owner, 2026-12-20)
-- 13 failed / 35 passed. Causes found and fixed: (1) `<x-icon>` clashed with the blade-ui-kit icon component that Filament installs (renamed to `<x-ui-icon>`); (2) route parameters reach controller methods by POSITION (URI params first, `->defaults()` after), so `show($slug, $type)` must keep that order. Awaiting re-run.
+- 13 failed / 35 passed. Causes found and fixed: (1) `<x-icon>` clashed with the blade-ui-kit icon component that Filament installs (renamed to `<x-ui-icon>`); (2) route parameters reach controller methods by POSITION (URI params first, `->defaults()` after), so `show($slug, $type)` must keep that order. Re-run: all tests pass, pages open (owner confirmed).
 
 ### Not verified (written blind, no Laravel in the sandbox)
 - Blade views were never compiled; `php -l` only checks PHP files. If a page shows an error, paste it.
