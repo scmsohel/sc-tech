@@ -27,6 +27,19 @@ DOMAIN=example.com APP_ENV=production ADMIN_EMAIL=you@example.com ADMIN_PASSWORD
 
 Proxmox LXC settings: Debian 13 template, unprivileged, 2 cores, 2 GB RAM, 1 GB swap, 20 GB disk. No special features needed (Docker is not used).
 
+## Behind an HTTPS proxy / domain
+
+If visitors open the site through a domain with HTTPS (Cloudflare, Nginx Proxy Manager ...), set these in `.env`, then run `php artisan optimize:clear`:
+
+```
+APP_URL=https://your-domain.example
+TRUSTED_PROXIES=*
+```
+
+Without `APP_URL=https://...` the login form posts to an `http://` address and the browser silently blocks it (Sign in does nothing).
+
+After running any `php artisan ...` command as root, fix ownership: `chown -R www-data:www-data storage bootstrap/cache`.
+
 ## Daily use
 
 | Task | Command |

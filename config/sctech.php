@@ -10,6 +10,9 @@
 */
 
 return [
+    // Set TRUSTED_PROXIES=* (or a comma list of proxy IPs) in .env when the site is behind an HTTPS proxy.
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
     'tagline' => 'Innovate · Automate · Grow',
 
     'nav' => [
