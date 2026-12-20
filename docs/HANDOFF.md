@@ -6,8 +6,8 @@ _Update this file at the end of every session._
 - **Done:** Phase 0 (planning) and repo foundation: installer, deploy templates, scripts, docs, approved design images.
 - **First install:** `install.sh` ran successfully on the owner's LXC (2026-12-19) after fixes. Site loads, `/admin` login works. Installed versions: Laravel 13.48, Filament 5.12, Livewire 4.4, PHP 8.4, Node 20, Tailwind 4, Vite 8.
 - **Phase 1 DONE (2026-12-19).** Owner ran it on the LXC and confirmed everything works (login, roles, admin pages, tests, layout). The exact `php artisan test` count was not pasted.
-- **Phase 2 (content modules + admin) written and pushed 2026-12-20, NOT yet run.** Owner approved starting Phase 2 on 2026-12-19. Needs the first run + review on the LXC (see section below).
-- **Next after Phase 2 review:** wait for the owner's approval of Phase 3. Do not start it before.
+- **Phase 2 (content modules + admin) written and pushed 2026-12-20, running on the owner's LXC.** Owner screenshots (2026-12-20) confirm: Homepage blocks list with toggles, Projects/Bots/Services list with draft + Publish action, footer GitHub link from Settings. Still unconfirmed: `php artisan test` counts, blog publish, media upload, editor role view.
+- **Next:** wait for the owner's explicit "start Phase 3". Phase 2 admin content (projects, bots, services, blog, docs) is NOT shown on the public site until Phase 3 (only hero + footer are wired). This is expected, not a bug.
 - **Last updated:** 2026-12-19
 
 ## Environment (owner's setup)
