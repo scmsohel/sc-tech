@@ -5,6 +5,12 @@ namespace App\Providers;
 use App\Models\AuditLog;
 use App\Models\User;
 use App\Modules\Settings\Models\Setting;
+use App\Modules\Store\Contracts\PaymentProvider;
+use App\Modules\Store\Models\License;
+use App\Modules\Store\Models\Order;
+use App\Modules\Store\Services\ManualPaymentProvider;
+use App\Policies\LicensePolicy;
+use App\Policies\OrderPolicy;
 use App\Policies\SettingPolicy;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
@@ -19,7 +25,8 @@ class SctechServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        // How the store takes payment. Phase 6+ can swap this for the SC Tech gateway.
+        $this->app->bind(PaymentProvider::class, ManualPaymentProvider::class);
     }
 
     public function boot(): void
@@ -46,6 +53,8 @@ class SctechServiceProvider extends ServiceProvider
 
         // Models outside app/Models need their policy registered by hand.
         Gate::policy(Setting::class, SettingPolicy::class);
+        Gate::policy(Order::class, OrderPolicy::class);
+        Gate::policy(License::class, LicensePolicy::class);
 
         // Audit log: sign-ins and sign-outs.
         Event::listen(Login::class, function (Login $event) {

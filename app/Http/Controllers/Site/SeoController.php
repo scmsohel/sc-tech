@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Site;
 use App\Modules\Content\Models\Article;
 use App\Modules\Content\Models\DocPage;
 use App\Modules\Content\Models\ShowcaseItem;
+use App\Modules\Store\Models\Product;
+use App\Modules\Store\Support\Store;
 use Illuminate\Http\Response;
 
 class SeoController
@@ -25,6 +27,12 @@ class SeoController
             $prefix = ShowcaseController::TYPES[$item->type][0] ?? null;
             if ($prefix) {
                 $urls->push([route($prefix.'.show', $item->slug), $item->updated_at]);
+            }
+        }
+        if (Store::enabled()) {
+            $urls->push([route('store'), null]);
+            foreach (Product::published()->get(['slug', 'updated_at']) as $product) {
+                $urls->push([route('store.show', $product->slug), $product->updated_at]);
             }
         }
         foreach (Article::published()->get(['slug', 'updated_at']) as $article) {

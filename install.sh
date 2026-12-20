@@ -36,6 +36,7 @@ apt-get install -y --no-install-recommends nginx mariadb-server redis-server git
   php8.4-bcmath php8.4-intl php8.4-gd php8.4-redis php8.4-sqlite3 composer nodejs npm
 apt-get clean
 systemctl enable --now mariadb redis-server nginx php8.4-fpm
+bash "$APP_DIR/scripts/php-limits.sh"   # 64 MB uploads for store product files
 
 say "2/9 Swap (low-RAM safety for composer/npm builds)"
 MEM_MB=$(awk '/MemTotal/ {print int($2/1024)}' /proc/meminfo)

@@ -6,6 +6,7 @@ git pull --ff-only
 export COMPOSER_ALLOW_SUPERUSER=1
 # php8.4-sqlite3 is needed to run the tests (they use an in-memory database).
 dpkg -s php8.4-sqlite3 >/dev/null 2>&1 || apt-get install -y --no-install-recommends php8.4-sqlite3
+bash scripts/php-limits.sh
 composer install --no-interaction --optimize-autoloader
 bash scripts/ensure-packages.sh
 npm install --no-audit --no-fund && npm run build

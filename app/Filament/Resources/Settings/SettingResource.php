@@ -9,6 +9,7 @@ use BackedEnum;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -63,7 +64,12 @@ class SettingResource extends Resource
                 ->maxLength(500)
                 ->url(fn (?Setting $record): bool => $record?->type === 'url')
                 ->email(fn (?Setting $record): bool => $record?->type === 'email')
-                ->visible(fn (?Setting $record): bool => $record?->type !== 'textarea'),
+                ->visible(fn (?Setting $record): bool => ! in_array($record?->type, ['textarea', 'toggle'], true)),
+            Toggle::make('value')
+                ->label('On')
+                ->formatStateUsing(fn ($state): bool => $state === '1')
+                ->dehydrateStateUsing(fn ($state): string => $state ? '1' : '0')
+                ->visible(fn (?Setting $record): bool => $record?->type === 'toggle'),
             Textarea::make('value')
                 ->label('Value')
                 ->rows(3)
@@ -79,7 +85,8 @@ class SettingResource extends Resource
             ->columns([
                 TextColumn::make('group')->badge()->sortable(),
                 TextColumn::make('label')->searchable(),
-                TextColumn::make('value')->limit(60)->placeholder('(empty)'),
+                TextColumn::make('value')->limit(60)->placeholder('(empty)')
+                    ->formatStateUsing(fn ($state, Setting $record) => $record->type === 'toggle' ? ($state === '1' ? 'On' : 'Off') : $state),
             ])
             ->recordActions([
                 EditAction::make(),

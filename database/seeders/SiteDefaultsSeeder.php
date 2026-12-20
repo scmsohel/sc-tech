@@ -23,6 +23,11 @@ class SiteDefaultsSeeder extends Seeder
             ['social_telegram', 'Telegram link', 'social', 'url', null],
             ['social_facebook', 'Facebook link', 'social', 'url', null],
             ['social_youtube', 'YouTube link', 'social', 'url', null],
+            ['store_enabled', 'Open the digital store (visitors can buy)', 'store', 'toggle', '0'],
+            ['store_bkash_number', 'bKash number for payments', 'store', 'text', null],
+            ['store_nagad_number', 'Nagad number for payments', 'store', 'text', null],
+            ['store_rocket_number', 'Rocket number for payments', 'store', 'text', null],
+            ['store_payment_note', 'Extra payment note shown to buyers', 'store', 'textarea', null],
         ];
 
         foreach ($settings as [$key, $label, $group, $type, $value]) {

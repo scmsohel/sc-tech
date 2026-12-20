@@ -62,11 +62,25 @@ Log in at `/admin`. Left menu:
 | Content > Blog | Write articles (draft, publish now, or pick a future date). |
 | Content > Docs | Documentation pages, can be nested under a parent page. |
 | Library > Media / Categories / Tags | Upload images once and copy their link; manage categories and tags. |
+| Store > Products | Digital products: price in taka, files (private), type (download / licence key / subscription), publish. Editors can manage products. |
+| Store > Orders | Customer orders (super-admin only). When the money arrives in your bKash/Nagad/Rocket, open the order and press **Mark as paid**. A number badge shows payments waiting to be checked. |
+| Store > Licences | Licence keys created when orders are paid. Revoke or re-activate (super-admin only). |
 | Site > Homepage | Edit the homepage blocks (hero text, buttons, ...). Switch blocks on/off. |
 | Site > Settings | Tagline, footer text, contact and social links (super-admin only). |
 
 Sample data: `install.sh` adds 3 sample projects the first time. On an older install run `php artisan db:seed --class=ContentSeeder` once (it does nothing if you already have items).
 This content is shown on the public site: `/projects`, `/bots`, `/services`, `/blog`, `/docs` (only published items; drafts and future-dated items stay hidden). Homepage blocks can be reordered or hidden in Site > Homepage. `/sitemap.xml` and `/robots.txt` are generated automatically (submit the sitemap in Google Search Console after launch).
+
+## Digital store (Phase 4)
+The store is **closed** until you switch it on: Site > Settings > *Open the digital store*. While closed, `/store` shows "Coming soon" and product pages give 404.
+
+To open it:
+1. Site > Settings: fill your bKash / Nagad / Rocket number (a method appears at checkout only if its number is filled) and switch the store on.
+2. Store > Products: add a product, upload files (stored privately, up to 60 MB each), set it to Published.
+3. A buyer clicks **Buy Now**, enters name/email, picks a method, sends the money, then enters the sender number and TrxID on their private order page (no account needed).
+4. You see the order in Store > Orders (badge = to check). After you confirm the money arrived, press **Mark as paid**. The buyer's order page then shows the download links and licence keys. Free products (price 0) are delivered at once.
+
+Downloads are streamed by the app only for paid orders, limited per file (default 5). Buyers who lose the link can use `/orders/track` (order number + email). `scripts/php-limits.sh` (run by install.sh/update.sh) raises the PHP upload limit to 64 MB.
 
 ## Users and roles
 

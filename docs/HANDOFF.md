@@ -8,7 +8,8 @@ _Update this file at the end of every session._
 - **Phase 1 DONE (2026-12-19).** Owner ran it on the LXC and confirmed everything works (login, roles, admin pages, tests, layout). The exact `php artisan test` count was not pasted.
 - **Phase 2 (content modules + admin) written and pushed 2026-12-20, running on the owner's LXC.** Owner screenshots (2026-12-20) confirm: Homepage blocks list with toggles, Projects/Bots/Services list with draft + Publish action, footer GitHub link from Settings. Still unconfirmed: `php artisan test` counts, blog publish, media upload, editor role view.
 - **Phase 3 (public website) DONE 2026-12-20.** Owner ran it after two fixes: all tests pass and the pages open. Visual check on phone/tablet not reported yet.
-- **Next:** wait for the owner's "start Phase 4" (Digital Store, starts disabled, manual payment). Do not start it before.
+- **Phase 4 (Digital Store) written 2026-12-20, NOT yet run.** Owner approved it on 2026-12-20. Needs first run + flow test (see "Phase 4" section below).
+- **Next:** owner runs the Phase 4 flow test. Do not start Phase 5 until he writes "start Phase 5".
 - **Last updated:** 2026-12-20
 
 ## Environment (owner's setup)
@@ -17,6 +18,29 @@ _Update this file at the end of every session._
 
 ## What the project is
 One central site for the owner's projects, bots, automation, services, blog, docs, a future digital store, and finally a personal Central Payment Gateway whose API other sites (RedRose WiFi, Amar Hisab, client sites) can use. Full original requirement summary: `docs/ARCHITECTURE.md`.
+
+## Phase 4: written, needs first run (review gate: owner does one full test purchase)
+
+### What was built
+- **Store module** `app/Modules/Store`: models Product, Order, OrderItem, License, Download; `Support/Money` (paisa <-> taka, `৳` format), `Support/Store::enabled()`; `Contracts/PaymentProvider` + `Services/ManualPaymentProvider` (bKash/Nagad/Rocket, a method is offered only if its number is set; bound in `SctechServiceProvider::register`). Migration `2026_12_21_100000_create_store_tables.php`.
+- **Flow:** `/store` (closed = "Coming soon" page, product routes 404) -> `/store/{slug}` -> `/store/{slug}/checkout` (name, email, phone, method) -> order created, redirect to `/orders/{token}` (secret link, noindex) -> customer sends money and submits sender number + TrxID -> status `awaiting_verification` -> admin presses **Mark as paid** -> licences created (licence/subscription products), downloads unlocked at `/orders/{token}/download/{n}` (private disk, only paid orders, per-file limit, each download logged). `/orders/track` finds an order by number + email. Free products (price 0) are paid at once. Throttled POST routes.
+- **Admin (group "Store"):** Products (editors allowed), Orders (view + Mark as paid / Cancel, badge for payments to check) and Licences (revoke / re-activate): both super-admin only via `OrderPolicy`/`LicensePolicy` (registered in `SctechServiceProvider`). Settings got a `toggle` type and new `store_*` rows (seeded by `SiteDefaultsSeeder`; run by update.sh).
+- **Other changes:** homepage `store` block shows the first featured product (title, price, Buy Now) when the store is open; sitemap includes products only when open; `scripts/php-limits.sh` sets PHP upload 64 MB (install.sh + update.sh); audit log never stores customer email/phone/token/licence key.
+- **Tests:** `tests/Feature/StoreTest.php` (closed store, listing, checkout in paisa, bad method, TrxID reuse blocked, download rules + limit, licences + expiry, free product, track order, admin access, sitemap).
+
+### Not verified (written blind)
+- Filament 5 resource code for Products/Orders/Licenses (FileUpload on private disk with `getUploadedFileNameForStorageUsing`, Repeater `relationship()` on the Order view page, header/row Actions with `$record`, Toggle setting field with three `value` fields, nav badge) and the `has-checked:` Tailwind classes were never run or seen.
+- Big uploads need the PHP limit applied: run `./scripts/update.sh` (it runs `php-limits.sh`).
+- Not built on purpose: carts, customer accounts, emails (no mail config yet), auto-renewal, refunds. Say so if the owner asks.
+
+### Review checklist (full test purchase)
+1. `git fetch origin && git reset --hard origin/main && ./scripts/update.sh && php artisan test`.
+2. Site > Settings: fill your bKash number and switch **Open the digital store** on.
+3. Store > Products: add a product with price and a small file, Published.
+4. In a private window: `/store` -> product -> Buy Now -> place order -> follow the steps -> enter any sender number and a TrxID.
+5. Admin > Store > Orders: the order shows "Payment to verify" (badge). Open it, press Mark as paid.
+6. Reload the order page: download link works. Check a licence product shows a key (Store > Licences).
+7. Switch the store off again if you do not want to sell yet.
 
 ## Phase 3: written, needs first run (review gate: owner sees his admin content on the site, on phone and desktop)
 
