@@ -6,7 +6,8 @@ _Update this file at the end of every session._
 - **Done:** Phase 0 (planning) and repo foundation: installer, deploy templates, scripts, docs, approved design images.
 - **First install:** `install.sh` ran successfully on the owner's LXC (2026-12-19) after fixes. Site loads, `/admin` login works. Installed versions: Laravel 13.48, Filament 5.12, Livewire 4.4, PHP 8.4, Node 20, Tailwind 4, Vite 8.
 - **Phase 1 DONE (2026-12-19).** Owner ran it on the LXC and confirmed everything works (login, roles, admin pages, tests, layout). The exact `php artisan test` count was not pasted.
-- **Next:** wait for the owner's approval of Phase 2. Do not start it before.
+- **Phase 2 (content modules + admin) written and pushed 2026-12-20, NOT yet run.** Owner approved starting Phase 2 on 2026-12-19. Needs the first run + review on the LXC (see section below).
+- **Next after Phase 2 review:** wait for the owner's approval of Phase 3. Do not start it before.
 - **Last updated:** 2026-12-19
 
 ## Environment (owner's setup)
@@ -15,6 +16,40 @@ _Update this file at the end of every session._
 
 ## What the project is
 One central site for the owner's projects, bots, automation, services, blog, docs, a future digital store, and finally a personal Central Payment Gateway whose API other sites (RedRose WiFi, Amar Hisab, client sites) can use. Full original requirement summary: `docs/ARCHITECTURE.md`.
+
+## Phase 2: written, needs first run (review gate: owner publishes content from the admin)
+
+### What was built
+- **Tables (3 migrations `2026_12_20_*`):** categories, tags, taggables, showcase_items, articles, article_showcase_item, doc_pages, media, homepage_sections, settings. Details in `docs/ARCHITECTURE.md`.
+- **Models** in `app/Modules/Content/Models` (ShowcaseItem, Article, DocPage, Category, Tag, Media, HomepageSection) and `app/Modules/Settings/Models/Setting`. Traits: `HasSlug` (auto unique slug), `Publishable` (draft/published/scheduled, `published()` scope), and Phase 1 `Auditable` on all of them (long text is cut to 300 chars in the log).
+- **Admin (Filament) groups:** Content (Projects/Bots/Services with tabs, Blog, Docs), Library (Media, Categories, Tags), Site (Homepage blocks, Settings), System (Users, Audit log). One-click Publish row action. Editors can use everything except Users, Audit log, Settings (`SettingPolicy`, registered in `SctechServiceProvider`).
+- **Wired into the site:** hero text/buttons (`/`) come from Site > Homepage; footer text, tagline and social links come from Site > Settings (social column appears only when a link is filled). Everything else on the public site is still Phase 3.
+- **Seeders:** `SiteDefaultsSeeder` (settings + 7 homepage blocks; gateway, store, testimonial start hidden because those features do not exist yet; never overwrites edits; run by install.sh and update.sh), `ContentSeeder` (3 sample items using `public/assets/img`; only if no items; install.sh only, owner runs it by hand once on the existing LXC).
+- **Tests added:** `ContentModelsTest`, `AdminContentTest`, `HomeTest` extended.
+
+### How the owner runs it (LXC, as root)
+```
+cd /var/www/sc-tech
+git fetch origin && git reset --hard origin/main
+./scripts/update.sh
+php artisan db:seed --class=ContentSeeder
+php artisan test
+```
+
+### Review gate checklist for the owner
+1. `php artisan test` green.
+2. `/admin` menu shows Content, Library, Site, System groups.
+3. Projects, Bots & Services lists 3 sample items. Edit one, upload a cover image, save.
+4. Add a new bot: title, tagline, Status = Published. Appears in the list as Published.
+5. Write a Blog article as Draft, then press the green tick to publish.
+6. Site > Homepage > Hero: change the heading, save, reload `/`. Text changes. Untick "Show" and the hero disappears.
+7. Site > Settings (super-admin): add a GitHub link, reload `/`: footer shows "Connect With Us".
+8. Log in as an editor: no Users / Audit log / Settings in the menu.
+
+### Not verified (written blind again, Filament 5 API from docs)
+- Most likely trouble spots: `Section` / `Select::relationship` options in the resources, `ManageRecords` modals (Categories/Tags/Media), the Settings form with two `value` fields shown conditionally, drag-reorder on the Homepage and Projects lists, and the Livewire create tests in `AdminContentTest`. Fix against `vendor/filament` if the LXC shows an error.
+- Uploaded images need `php artisan storage:link` (install.sh does it) and a correct `APP_URL` in `.env`, otherwise image links point to the wrong host.
+- RichEditor stores HTML. Phase 3 must sanitise before printing it with `{!! !!}`.
 
 ## Phase 1: DONE, review gate passed by owner on 2026-12-19
 

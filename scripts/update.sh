@@ -11,6 +11,7 @@ bash scripts/ensure-packages.sh
 npm install --no-audit --no-fund && npm run build
 php artisan migrate --force
 php artisan db:seed --class=RolesSeeder --force
+php artisan db:seed --class=SiteDefaultsSeeder --force
 php artisan optimize:clear
 php artisan queue:restart
 chown -R www-data:www-data storage bootstrap/cache

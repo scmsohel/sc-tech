@@ -39,12 +39,28 @@ Proxmox LXC settings: Debian 13 template, unprivileged, 2 cores, 2 GB RAM, 1 GB 
 | Run the tests | `php artisan test` (uses an in-memory database, never the real one) |
 | Design preview (local installs only) | `/design-system` |
 
+## Publishing content (Admin)
+
+Log in at `/admin`. Left menu:
+
+| Menu | What you do there |
+|---|---|
+| Content > Projects, Bots & Services | Add/edit items (tabs for each type). Fill title, tagline, text, images, link. Set **Published** to show it, **Draft** to hide it. Drag rows to reorder. |
+| Content > Blog | Write articles (draft, publish now, or pick a future date). |
+| Content > Docs | Documentation pages, can be nested under a parent page. |
+| Library > Media / Categories / Tags | Upload images once and copy their link; manage categories and tags. |
+| Site > Homepage | Edit the homepage blocks (hero text, buttons, ...). Switch blocks on/off. |
+| Site > Settings | Tagline, footer text, contact and social links (super-admin only). |
+
+Sample data: `install.sh` adds 3 sample projects the first time. On an older install run `php artisan db:seed --class=ContentSeeder` once (it does nothing if you already have items).
+The public pages that show this content (project pages, blog, docs) are built in Phase 3.
+
 ## Users and roles
 
 | Role | Can do |
 |---|---|
 | super-admin | everything, including System > Users and System > Audit log |
-| editor | open `/admin` and manage content (content modules arrive in Phase 2) |
+| editor | open `/admin` and manage all content (projects, blog, docs, media, homepage). Not Users, Audit log or Settings |
 | customer | no admin access (for the future store) |
 
 The first admin created by `install.sh` is made super-admin automatically. Create more staff in `/admin` > System > Users. Every create/change/delete, sign-in and role change is recorded in System > Audit log.

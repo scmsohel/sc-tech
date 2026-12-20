@@ -9,4 +9,5 @@
 | 2026-12 | Site language English first | Owner's choice; keep strings translatable |
 | 2026-12 | Design = approved SC Tech mockups in `docs/design-reference/` | Owner supplied the exact reference |
 | 2026-12 | Production hosting must be VPS/cloud, not shared | Needs Redis, queue worker, cron |
+| 2026-12 | Phase 2: SEO fields as columns, not a `seo_meta` table; projects/bots/services in one admin list with tabs; homepage blocks and settings are fixed rows edited in admin (not created/deleted) | Fewer moving parts for a solo owner; enough for the design. Revisit if per-item SEO history or many page types are needed |
 | Pending | Payment model A (merchants use own provider credentials) / B (licensed aggregator) / C (hold funds, needs license) | Decide before Phase 6. Recommendation: A first |

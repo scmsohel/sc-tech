@@ -19,6 +19,8 @@ Content, Store, Identity (auth/RBAC/audit), Payment, Analytics, Settings. Cross-
 Projects, Bots, Services share a `showcase_items`-style structure (type column) so new kinds are easy. Articles link many-to-many to showcase items. Also: docs, categories, tags (polymorphic), media, seo_meta, homepage_sections, settings.
 Each item has its own details page: description, features, screenshots/gallery, status, docs, external/demo/bot link.
 
+**As built in Phase 2** (code in `app/Modules/Content`, `app/Modules/Settings`, admin in `app/Filament/Resources`): tables `showcase_items` (type = project/bot/service), `articles` (+ pivot `article_showcase_item`), `doc_pages` (parent_id tree), `categories` (typed: showcase/article/doc), `tags` + `taggables` (polymorphic), `media`, `homepage_sections` (fixed blocks keyed by `key`), `settings` (key/value). SEO is stored as columns (`seo_title`, `seo_description`, `og_image`) on showcase_items, articles and doc_pages instead of a separate `seo_meta` table: simpler to edit and query. Draft/published/scheduled is the `Publishable` trait (`published()` scope is what the public site must use). Images are either uploaded files on the `public` disk (`/storage/...`) or paths into `public/` that start with `/` (see `MediaUrl`).
+
 ## Store tables
 products, product_files (private storage, signed URLs), orders, order_items, licenses, subscriptions, downloads.
 

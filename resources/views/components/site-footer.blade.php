@@ -1,6 +1,17 @@
 @php
     $link = fn ($item) => isset($item['route']) ? route($item['route']) : ($item['href'] ?? '#');
-    $social = config('sctech.social');
+    // Social links come from Admin > Settings (empty ones are skipped), plus anything listed in config/sctech.php.
+    $fromSettings = collect([
+        'GitHub' => 'social_github',
+        'Telegram' => 'social_telegram',
+        'Facebook' => 'social_facebook',
+        'YouTube' => 'social_youtube',
+    ])->map(fn ($key, $label) => ['label' => $label, 'href' => \App\Modules\Settings\Models\Setting::value($key)])
+        ->filter(fn ($item) => filled($item['href']))
+        ->values()
+        ->all();
+    $social = array_merge(config('sctech.social'), $fromSettings);
+    $footerText = \App\Modules\Settings\Models\Setting::value('footer_text', __('Building a smarter digital future with innovative solutions.'));
 @endphp
 
 <footer class="mt-24 border-t border-line bg-surface/60">
@@ -8,7 +19,7 @@
         <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             <div>
                 <x-logo />
-                <p class="mt-4 max-w-xs text-sm text-muted">{{ __('Building a smarter digital future with innovative solutions.') }}</p>
+                <p class="mt-4 max-w-xs text-sm text-muted">{{ $footerText }}</p>
             </div>
 
             <div>

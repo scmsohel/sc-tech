@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use App\Models\AuditLog;
 use App\Models\User;
+use App\Modules\Settings\Models\Setting;
+use App\Policies\SettingPolicy;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
@@ -24,6 +26,9 @@ class SctechServiceProvider extends ServiceProvider
         Gate::before(function ($user) {
             return (method_exists($user, 'hasRole') && $user->hasRole(User::ROLE_SUPER_ADMIN)) ? true : null;
         });
+
+        // Models outside app/Models need their policy registered by hand.
+        Gate::policy(Setting::class, SettingPolicy::class);
 
         // Audit log: sign-ins and sign-outs.
         Event::listen(Login::class, function (Login $event) {

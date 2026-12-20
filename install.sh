@@ -104,6 +104,8 @@ if ! php artisan tinker --execute='echo \App\Models\User::where("email","'"$ADMI
   php artisan make:filament-user --name="$ADMIN_NAME" --email="$ADMIN_EMAIL" --password="$ADMIN_PASSWORD" || true
 fi
 php artisan db:seed --class=RolesSeeder --force   # roles + first admin becomes super-admin
+php artisan db:seed --class=SiteDefaultsSeeder --force   # settings + homepage blocks (never overwrites edits)
+php artisan db:seed --class=ContentSeeder --force        # 3 sample projects, only if there are none
 chown -R www-data:www-data storage bootstrap/cache
 chmod -R ug+rwX storage bootstrap/cache
 [ "$APP_ENV" = production ] && php artisan optimize || true
