@@ -32,6 +32,9 @@ One central site for the owner's projects, bots, automation, services, blog, doc
 - **Docs:** `docs/GO_LIVE.md` (full checklist), README section.
 - **Tests:** `tests/Feature/HardeningTest.php` (headers, HSTS only on https, private pages no-store, /health, preflight exit code, 2FA secret encrypted and not in the audit log, admin login + profile pages open).
 
+### First run result (owner, 2026-12-21)
+- 66 passed, 1 failed. The failure was a test artefact: tests used the owner's real `APP_URL=https://...` from `.env`, so the request counted as https and HSTS was sent. Fixed by forcing `APP_URL=http://localhost` in `phpunit.xml`. 2FA/profile pages, headers, /health and preflight tests passed.
+
 ### Not verified (written blind)
 - Filament 5 MFA setup (`multiFactorAuthentication([...], isRequired:)`, `->profile()`, User traits/interfaces) and the `/admin/profile` page. If `/admin/login` or admin pages break after update, this is the first suspect: revert the `->profile()` / `->multiFactorAuthentication(...)` lines in `AdminPanelProvider`.
 - `pushMiddleware` from a service provider (the usual pattern, but never run here), Sentry hook, all new shell scripts (`bash -n` only), `enable-https.sh` / `harden-vps.sh` / `apply-nginx.sh` on a real server, `restore.sh`, rclone/rsync off-site copy.
