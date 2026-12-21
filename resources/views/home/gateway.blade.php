@@ -6,7 +6,7 @@
     $url = (blank($section?->button_url) || $section->button_url === '#') ? route('contact') : $section->button_url;
 @endphp
 @if ($section)
-    <section class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
+    <section class="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
         <div class="grid items-center gap-8 overflow-hidden rounded-card border border-line bg-linear-to-br from-brand/15 via-surface to-accent/10 p-6 shadow-soft sm:p-10 lg:grid-cols-[1fr_1.1fr_0.8fr]" data-reveal>
             <div>
                 @if ($section->eyebrow)

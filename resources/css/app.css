@@ -122,3 +122,10 @@
     -webkit-mask-image: radial-gradient(ellipse closest-side, #000 78%, transparent 100%);
     mask-image: radial-gradient(ellipse closest-side, #000 78%, transparent 100%);
 }
+
+/* The design is denser than the browser default: slightly smaller base size on desktop screens. */
+@media (min-width: 1024px) {
+    html {
+        font-size: 15px;
+    }
+}

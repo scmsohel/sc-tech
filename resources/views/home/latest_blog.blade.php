@@ -5,7 +5,7 @@
     $storeUrl = (blank($storeSection?->button_url) || $storeSection?->button_url === '#') ? route('store') : $storeSection?->button_url;
 @endphp
 @if ($articles->isNotEmpty())
-    <section class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
+    <section class="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
         <div class="grid gap-10 lg:grid-cols-3">
             <div @class(['lg:col-span-2' => $withStore, 'lg:col-span-3' => ! $withStore])>
                 <x-section-heading :title="__($section?->heading ?: 'Latest Blog & Updates')">
