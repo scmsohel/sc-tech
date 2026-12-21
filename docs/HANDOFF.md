@@ -220,3 +220,8 @@ Wait for the owner's OK, then Phase 2 (content modules + Filament resources: pro
 ## Polish pass (2026-12-21)
 - Soft brand glow on page background, gradient primary buttons (`.btn-grad`), card hover glow (`.card-hover`), header shadow on scroll, text-wrap balance, selection/focus/scrollbar styling, gentler reveal animation. All in `resources/css/app.css` + small class changes in components. No content or route changes.
 - Still waiting on owner: screenshot check of scale (desktop/mobile 375px), RedRose cover re-upload, latest `php artisan test` tail.
+
+## Editor polish (2026-12-21)
+- All admin text editors now use `App\Modules\Content\Support\RichEditorConfig` (full toolbar: H2-H4, lead, bold/italic/underline/strike, highlight, text colour, small, alignment, lists, quote, divider, link, image, table, collapsible, code). Public rendering uses the same colour list (`RichText`) + styles in `.prose-sc`.
+- Needs owner check: text colours show on the public page (CSS assumes Filament outputs `--color` style/`.color` class).
+- Idea for later (not built): custom blocks (Callout, Button, Video embed), if the owner wants.

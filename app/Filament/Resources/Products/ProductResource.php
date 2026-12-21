@@ -55,9 +55,7 @@ class ProductResource extends Resource
                 ContentForm::title(),
                 ContentForm::slug(),
                 TextInput::make('tagline')->maxLength(255)->columnSpanFull(),
-                RichEditor::make('description')
-                    ->fileAttachmentsDisk('public')
-                    ->fileAttachmentsDirectory('store/attachments')
+                \App\Modules\Content\Support\RichEditorConfig::apply(RichEditor::make('description'), 'store/attachments')
                     ->columnSpanFull(),
                 ContentForm::image('cover_image', 'store', 'Cover image')->columnSpanFull(),
             ]),

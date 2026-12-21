@@ -69,9 +69,7 @@ class DocPageResource extends Resource
                     ->maxLength(255)
                     ->helperText('One line shown in the docs menu and search results.')
                     ->columnSpanFull(),
-                RichEditor::make('body')
-                    ->fileAttachmentsDisk('public')
-                    ->fileAttachmentsDirectory('docs/attachments')
+                \App\Modules\Content\Support\RichEditorConfig::apply(RichEditor::make('body'), 'docs/attachments')
                     ->columnSpanFull(),
             ]),
 

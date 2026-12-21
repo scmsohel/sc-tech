@@ -60,9 +60,7 @@ class ArticleResource extends Resource
                     ->maxLength(300)
                     ->helperText('Shown on blog cards and in search results.')
                     ->columnSpanFull(),
-                RichEditor::make('body')
-                    ->fileAttachmentsDisk('public')
-                    ->fileAttachmentsDirectory('articles/attachments')
+                \App\Modules\Content\Support\RichEditorConfig::apply(RichEditor::make('body'), 'articles/attachments')
                     ->columnSpanFull(),
                 ContentForm::image('cover_image', 'articles', 'Cover image')->columnSpanFull(),
             ]),

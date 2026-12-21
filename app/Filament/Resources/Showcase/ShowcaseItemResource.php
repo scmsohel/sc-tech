@@ -97,9 +97,7 @@ class ShowcaseItemResource extends Resource
             ]),
 
             Section::make('Details')->schema([
-                RichEditor::make('description')
-                    ->fileAttachmentsDisk('public')
-                    ->fileAttachmentsDirectory('showcase/attachments'),
+                \App\Modules\Content\Support\RichEditorConfig::apply(RichEditor::make('description'), 'showcase/attachments'),
                 TagsInput::make('features')
                     ->placeholder('Type a feature, press Enter')
                     ->helperText('Short bullet points, for example "Works offline".'),
