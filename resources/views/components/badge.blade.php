@@ -5,6 +5,7 @@
         'brand' => 'bg-brand/10 text-primary',
         'success' => 'bg-success/15 text-success',
         'muted' => 'bg-ink/5 text-muted',
+        'solid' => 'bg-brand text-white',
     ];
 @endphp
 

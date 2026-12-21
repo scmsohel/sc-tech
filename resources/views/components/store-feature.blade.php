@@ -8,7 +8,7 @@
         <img src="{{ $image }}" alt="" loading="lazy" class="img-fade mx-auto max-h-48 w-auto">
     @endif
     <div>
-        @if ($section?->eyebrow)<x-badge class="bg-brand text-white"><span aria-hidden="true">💎</span> {{ __($section->eyebrow) }}</x-badge>@endif
+        @if ($section?->eyebrow)<x-badge variant="solid"><span aria-hidden="true">💎</span> {{ __($section->eyebrow) }}</x-badge>@endif
         <h3 class="mt-3 text-xl font-extrabold leading-snug">{{ $product?->title ?: $section?->heading }}</h3>
         @if ($product)
             @if ($product->tagline)<p class="mt-1 text-sm text-muted">{{ $product->tagline }}</p>@endif

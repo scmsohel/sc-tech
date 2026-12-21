@@ -9,7 +9,7 @@
     $showSecondary = filled($secondaryText) && filled($secondaryUrl) && $secondaryUrl !== '#';
     $image = $section?->image_url ?? url('/assets/img/sc-tech-hero-laptop.png');
 @endphp
-<section class="relative overflow-hidden">
+<section class="relative overflow-x-clip">
     <div class="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-brand/20 blur-3xl" aria-hidden="true"></div>
     <div class="pointer-events-none absolute -left-24 top-40 size-80 rounded-full bg-accent/15 blur-3xl" aria-hidden="true"></div>
 

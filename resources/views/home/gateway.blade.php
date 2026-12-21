@@ -10,7 +10,7 @@
         <div class="grid items-center gap-8 overflow-hidden rounded-card border border-line bg-linear-to-br from-brand/15 via-surface to-accent/10 p-6 shadow-soft sm:p-10 lg:grid-cols-[1fr_1.1fr_0.8fr]" data-reveal>
             <div>
                 @if ($section->eyebrow)
-                    <x-badge class="bg-brand text-white"><span aria-hidden="true">👑</span> {{ __($section->eyebrow) }}</x-badge>
+                    <x-badge variant="solid"><span aria-hidden="true">👑</span> {{ __($section->eyebrow) }}</x-badge>
                 @endif
                 <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ $section->heading }}</h2>
                 @if ($section->subheading)<p class="mt-3 text-muted">{{ $section->subheading }}</p>@endif
