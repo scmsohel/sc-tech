@@ -215,3 +215,8 @@ Wait for the owner's OK, then Phase 2 (content modules + Filament resources: pro
 - Do not run `php artisan` as root after install without fixing ownership afterwards (`chown -R www-data:www-data storage bootstrap/cache`), otherwise new log files owned by root cause 500 errors. `scripts/update.sh` already does this.
 - Homepage numbers (50+ projects, users, uptime, rating), blog titles, prices and the testimonial in the design images are mock data. Use real data or leave out.
 - 3D hero illustrations in the design images are generated art; the owner will supply real image files, otherwise use simple icon illustrations.
+
+
+## Polish pass (2026-12-21)
+- Soft brand glow on page background, gradient primary buttons (`.btn-grad`), card hover glow (`.card-hover`), header shadow on scroll, text-wrap balance, selection/focus/scrollbar styling, gentler reveal animation. All in `resources/css/app.css` + small class changes in components. No content or route changes.
+- Still waiting on owner: screenshot check of scale (desktop/mobile 375px), RedRose cover re-upload, latest `php artisan test` tail.

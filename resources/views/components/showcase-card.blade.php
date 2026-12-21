@@ -12,7 +12,7 @@
     $tint = $tints[$item->id % count($tints)];
 @endphp
 <a href="{{ route($prefix.'.show', $item->slug) }}" data-reveal style="--d: {{ $delay }}ms"
-   class="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-linear-to-br {{ $tint }} shadow-soft transition duration-200 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:transform-none">
+   class="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-linear-to-br {{ $tint }} shadow-soft card-hover hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:transform-none">
     <div class="relative m-3 aspect-[16/10] overflow-hidden rounded-2xl bg-surface/60">
         @if ($item->cover_url)
             <img src="{{ $item->cover_url }}" alt="" loading="lazy" class="size-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none">

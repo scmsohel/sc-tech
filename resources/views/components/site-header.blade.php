@@ -6,7 +6,7 @@
     ]);
 @endphp
 
-<header x-data="{ open: false }" @keydown.escape.window="open = false" class="sticky top-0 z-40 border-b border-line/60 bg-page/85 backdrop-blur">
+<header x-data="{ open: false, scrolled: false }" @keydown.escape.window="open = false" @scroll.window.passive="scrolled = window.scrollY > 8" :class="scrolled && 'header-scrolled'" class="sticky top-0 z-40 border-b border-line/60 bg-page/85 backdrop-blur-md transition-shadow duration-300">
     <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a href="{{ route('home') }}" aria-label="SC Tech">
             <x-logo />
@@ -21,7 +21,7 @@
                     @class([
                         'rounded-full px-4 py-2 text-sm font-semibold transition',
                         'bg-brand text-white' => $item['active'],
-                        'text-ink hover:bg-brand/10' => ! $item['active'],
+                        'text-ink hover:bg-brand/10 hover:text-primary' => ! $item['active'],
                     ])
                 >{{ __($item['label']) }}</a>
             @endforeach

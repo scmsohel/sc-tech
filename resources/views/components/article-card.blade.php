@@ -1,6 +1,6 @@
 @props(['article', 'delay' => 0])
 <a href="{{ route('blog.show', $article->slug) }}" data-reveal style="--d: {{ $delay }}ms"
-   class="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface shadow-soft transition duration-200 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:transform-none">
+   class="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface shadow-soft card-hover hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:transform-none">
     <div class="aspect-[16/9] overflow-hidden bg-linear-to-br from-brand/15 to-accent/10">
         @if ($article->cover_url)
             <img src="{{ $article->cover_url }}" alt="" loading="lazy" class="size-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none">

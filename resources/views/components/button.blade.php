@@ -10,8 +10,8 @@
     ];
 
     $variants = [
-        'primary' => 'bg-brand text-white shadow-soft hover:opacity-95',
-        'secondary' => 'border border-line bg-surface text-ink hover:border-brand',
+        'primary' => 'btn-grad bg-brand text-white',
+        'secondary' => 'border border-line bg-surface text-ink shadow-sm hover:border-brand hover:text-primary',
         'ghost' => 'text-ink hover:bg-brand/10',
     ];
 
