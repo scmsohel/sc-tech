@@ -20,7 +20,7 @@ class RichText
         }
 
         try {
-            return new HtmlString(RichContentRenderer::make($value)->textColors(RichEditorConfig::colors())->toHtml());
+            return new HtmlString(RichContentRenderer::make($value)->textColors(RichEditorConfig::colors())->customBlocks(RichEditorConfig::blocks())->toHtml());
         } catch (Throwable) {
             return new HtmlString(nl2br(e(strip_tags($value))));
         }

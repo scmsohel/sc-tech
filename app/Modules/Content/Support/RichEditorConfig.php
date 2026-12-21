@@ -2,6 +2,9 @@
 
 namespace App\Modules\Content\Support;
 
+use App\Modules\Content\Blocks\ButtonBlock;
+use App\Modules\Content\Blocks\CalloutBlock;
+use App\Modules\Content\Blocks\VideoBlock;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\RichEditor\TextColor;
 
@@ -25,6 +28,12 @@ class RichEditorConfig
         ];
     }
 
+    /** @return array<int, class-string> */
+    public static function blocks(): array
+    {
+        return [CalloutBlock::class, ButtonBlock::class, VideoBlock::class];
+    }
+
     public static function apply(RichEditor $editor, string $attachmentsDir): RichEditor
     {
         return $editor
@@ -40,6 +49,7 @@ class RichEditorConfig
                 ['undo', 'redo'],
             ])
             ->textColors(self::colors())
+            ->customBlocks(self::blocks())
             ->extraInputAttributes(['style' => 'min-height: 26rem;'])
             ->helperText('Tip: use the toolbar to add headings, colours, highlights, lists, tables and images. Select text first, then click a button.');
     }
